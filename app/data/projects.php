@@ -102,7 +102,7 @@ return [
         'card'    => [
             'text'  => 'Eine österreichweite Kampagne nutzt parlamentarische Anfragen der FPÖ gezielt gegen den Zivilsektor. Wir zeigen datengetrieben, was dahintersteckt.',
             'image' => 'projekte/ngobusiness-1',
-            'alt'   => 'Blick in einen voll besetzten Parlamentssaal',
+            'alt'   => 'Pallas-Athene-Brunnen vor dem österreichischen Parlament in Wien',
         ],
         'meta' => [
             'title'        => 'NGO-Business – Parlamentarische Anfragen als Instrument | Disinfo Awareness',
@@ -119,7 +119,7 @@ return [
                     'Das Muster ist systematisch: ähnliche Anfragetexte, koordinierte Medienverwertung, strategisches Framing. Wir dokumentieren und analysieren diese Kampagne.',
                 ],
                 'image'       => 'projekte/ngobusiness-1',
-                'alt'         => 'Blick in einen voll besetzten Parlamentssaal',
+                'alt'         => 'Pallas-Athene-Brunnen vor dem österreichischen Parlament in Wien',
                 'image_title' => ['Muster', 'sichtbar machen'],
             ],
             [

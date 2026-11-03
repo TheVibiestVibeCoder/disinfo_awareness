@@ -172,7 +172,8 @@ Wo die Umsetzung von Vorlage oder Briefing abweicht, steht hier der Grund.
 | Slide 5 „Wirkung“ | Unser FIMI-Vortrag | eigenes Foto (`design/Bilder/vortrag-fimi.jpeg`) |
 | Aufmacher (in den Buchstaben) | Fotos von Slide 1 und 2 | wie oben |
 | Spenden-Hintergründe | Gruppenfoto, stark weichgezeichnet | eigenes Foto (`design/Bilder/gruppenfoto-buero.jpeg`) |
-| Projektseiten, Projektkarten | die bisherigen Unsplash-Fotos | unverändert übernommen, jetzt lokal |
+| NGO-Business (Karte + erstes Foto der Projektseite) | Pallas-Athene-Brunnen vor dem österreichischen Parlament | Taras Terletskyy / [Unsplash](https://unsplash.com/de/fotos/majestatischer-pallas-athena-brunnen-vor-dem-osterreichischen-parlament-MesgoRNvx4s). Freie Alternative zum gewünschten Getty-Foto, das nur mit Unsplash+ nutzbar wäre |
+| Übrige Projektseiten, Projektkarten | die bisherigen Unsplash-Fotos | unverändert übernommen, jetzt lokal |
 | Team | die bisherigen Porträts | jetzt lokal, auf Hochformat zugeschnitten |
 | QR-Code | Bank-QR | unverändert, jetzt lokal (`assets/img/bank-qr.jpg`) |
 
