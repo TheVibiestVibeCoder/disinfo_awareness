@@ -24,7 +24,7 @@ return [
         'name'     => 'Valentin Meixner',
         'role'     => ['Projektmanagement', '& Workshops'],
         'image'    => 'team/valentin-meixner',
-        'bio'      => 'Politikwissenschaftler mit Expertise in politischer Kommunikation und Erfahrung in politischer Bildungsarbeit. Er koordiniert unsere Bildungsprojekte, entwickelt interaktive Workshop-Formate und vermittelt Resilienz-Strategien praxisnah und zielgruppengerecht.',
+        'bio'      => 'Politikwissenschaftler mit Expertise in politischer Kommunikation und Bildungsarbeit. Er koordiniert unsere Bildungsprojekte und entwickelt interaktive Workshop-Formate.',
         'linkedin' => 'https://www.linkedin.com/in/valentin-meixner-9a963a207/',
     ],
     [
