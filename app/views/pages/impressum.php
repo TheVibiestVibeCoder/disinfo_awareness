@@ -5,7 +5,6 @@
 
 view('partials/hero', [
     'variant' => 'compact',
-    'eyebrow' => 'Offenlegung',
     'title'   => 'Impressum',
     'lead'    => 'Informationen gemäß §5 (1) ECG, § 25 MedienG, § 63 GewO und § 14 UGB.',
 ]);

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Netzwerk page: opening statement, our role next to the network graphic,
+   the reasons.
+   ========================================================================== */
+
+/* --- Opening statement: warm card, title and text side by side -------------
+   A soft tint of the accent: stands out from the cream page without being a
+   dark panel (and without being "filled orange", which means donate). */
+.society {
+    display: grid;
+    gap: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+    padding: clamp(1.75rem, 0.75rem + 4.5vw, 5rem);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--orange) 16%, var(--cream));
+}
+
+.society__title {
+    font-size: var(--text-display-lg);
+}
+
+.society__text {
+    max-width: 52ch;
+    font-size: var(--text-lead);
+    color: var(--ink);
+}
+
+.society__text + .society__text {
+    margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+    .society {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        align-items: center;
+        column-gap: clamp(3rem, 6vw, 6rem);
+    }
+}
+
+/* --- Our role + graphic ----------------------------------------------------- */
+.network__inner {
+    display: grid;
+    gap: clamp(2rem, 1rem + 4vw, 4rem);
+    align-items: center;
+}
+
+.network__title {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-display-md);
+}
+
+.network__text {
+    max-width: 46ch;
+    color: var(--color-text-muted);
+}
+
+.network__text + .network__text {
+    margin-top: 1rem;
+}
+
+.network__graphic {
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+    .network__inner {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    }
+}
+
+/* --- The graphic ------------------------------------------------------------
+   Disinfo Awareness in the middle, the sectors around it. Every element lights
+   up as the pointer comes near: --near runs from 0 (far) to 1 (right on it),
+   set by initNetworkGraphic() in main.js. */
+.network-graphic {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.network-graphic [data-near] {
+    --near: 0;
+}
+
+.network-graphic__spoke {
+    stroke: color-mix(in srgb, var(--color-accent-text) calc(var(--near) * 100%), rgba(36, 36, 36, 0.3));
+    stroke-width: calc(1.5px + var(--near) * 1.5px);
+    transition: stroke var(--duration-fast) ease, stroke-width var(--duration-fast) ease;
+}
+
+.network-graphic__hub,
+.network-graphic__node {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--duration) var(--ease-out);
+}
+
+.network-graphic__hub {
+    transform: scale(calc(1 + var(--near) * 0.06));
+}
+
+.network-graphic__hub circle {
+    fill: var(--ink);
+    stroke: rgba(194, 65, 12, var(--near));  /* --orange-text, fading in */
+    stroke-width: 6px;
+    paint-order: stroke;
+}
+
+.network-graphic__hub text {
+    fill: var(--white);
+    font-family: var(--font-display);
+    font-size: 25px;
+    letter-spacing: 0.02em;
+}
+
+.network-graphic__node {
+    transform: scale(calc(1 + var(--near) * 0.12));
+}
+
+.network-graphic__node rect {
+    fill: var(--white);
+    stroke: color-mix(in srgb, var(--color-accent-text) calc(var(--near) * 100%), rgba(36, 36, 36, 0.14));
+    stroke-width: calc(1px + var(--near) * 1px);
+    filter: drop-shadow(0 8px 12px rgba(36, 36, 36, calc(var(--near) * 0.18)));
+    transition: stroke var(--duration-fast) ease;
+}
+
+.network-graphic__node text {
+    fill: color-mix(in srgb, var(--color-accent-text) calc(var(--near) * 100%), var(--ink));
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 700;
+    transition: fill var(--duration-fast) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .network-graphic__hub,
+    .network-graphic__node {
+        transform: none;
+    }
+}
+
+/* --- Why a network ------------------------------------------------------------ */
+.reasons__title {
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+}
+
+.reasons__list {
+    display: grid;
+    gap: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem) clamp(2.5rem, 5vw, 5.5rem);
+}
+
+.reason {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+}
+
+.reason__title {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: none;
+}
+
+.reason__text {
+    max-width: 52ch;
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+    .reasons__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

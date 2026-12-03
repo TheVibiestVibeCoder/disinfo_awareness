@@ -42,7 +42,6 @@ return [
         // until photos from our own events are chosen.
         'slides' => [
             [
-                'label'  => '1 · Die Lücke',
                 'title'  => 'Wo Kampagnen nicht hinkommen',
                 'text'   => 'Staatliche Aufklärung erreicht vor allem urbane, politisch interessierte Menschen. Ländliche Regionen sind unterversorgt und gerade deshalb besonders exponiert.',
                 'image'  => 'gemeinde/slide-1',
@@ -51,7 +50,6 @@ return [
                 'credit' => 'Foto: Michael Pointner / Unsplash',
             ],
             [
-                'label'  => '2 · Vor Ort',
                 'title'  => 'Wir kommen in die Gemeinde',
                 'text'   => 'Wir gehen in den Gemeindesaal, ins Vereinslokal und an den Stammtisch, also dorthin, wo Information über persönliche Gespräche läuft.',
                 'image'  => 'gemeinde/slide-2',
@@ -60,7 +58,6 @@ return [
                 'credit' => 'Foto: Tim Raderschad / Unsplash',
             ],
             [
-                'label'  => '3 · Multiplikator:innen',
                 'title'  => 'Vertrauen ist der Hebel',
                 'text'   => 'Wir schulen Bürgermeister:innen, Gemeinderät:innen, Vereinsvorstände, Lehrkräfte und interessierte Bürger:innen, die ihr Wissen glaubwürdig weitertragen.',
                 'image'  => 'gemeinde/slide-3',
@@ -69,7 +66,6 @@ return [
                 'credit' => 'Foto: Age Cymru / Unsplash',
             ],
             [
-                'label'  => '4 · Methode',
                 'title'  => 'Dialog statt Frontalvortrag',
                 'text'   => 'Es gibt keinen Frontalunterricht. Anhand regionaler Beispiele tauschen sich die Teilnehmenden aus und lernen, manipulative Muster selbst zu erkennen.',
                 'image'  => 'gemeinde/slide-4',
@@ -78,7 +74,6 @@ return [
                 'credit' => 'Foto: Redd Francisco / Unsplash',
             ],
             [
-                'label'  => '5 · Wirkung',
                 'title'  => 'Resilienz, die bleibt',
                 'text'   => 'Das Wissen wandert in Familie, Verein und Gemeinderat und stärkt so ganze Ortschaften.',
                 'image'  => 'gemeinde/slide-5',
@@ -149,7 +144,7 @@ return [
         'card' => [
             'text'  => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – durch praxisnahe Workshops, die über reine Media Literacy hinausgehen.',
             'image' => 'projekte/schulprojekte-1',
-            'alt'   => 'Bücherstapel mit Apfel und Buchstabenwürfeln auf einem Tisch',
+            'alt'   => 'Junge Menschen im Gespräch in einem Hörsaal, sie lachen und diskutieren',
         ],
         'meta' => [
             'title'        => 'Schulprojekte – Medienkompetenz der nächsten Generation | Disinfo Awareness',
@@ -166,7 +161,7 @@ return [
                     'Wer früh lernt, manipulative Muster zu erkennen, trägt dieses Wissen ein Leben lang – und gibt es weiter. <strong>Der Multiplikator-Effekt in Schulen ist enorm.</strong>',
                 ],
                 'image'       => 'projekte/schulprojekte-1',
-                'alt'         => 'Bücherstapel mit Apfel und Buchstabenwürfeln auf einem Tisch',
+                'alt'         => 'Junge Menschen im Gespräch in einem Hörsaal, sie lachen und diskutieren',
                 'image_title' => ['Wissen für', 'die Zukunft'],
             ],
             [

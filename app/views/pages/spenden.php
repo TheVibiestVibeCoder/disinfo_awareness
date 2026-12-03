@@ -20,7 +20,6 @@ $bankFields = [
     <div class="container">
         <div class="donate-stage__inner" style="--photo: url('<?= e(asset('img/hintergrund/blur-gruppe.webp')) ?>')">
             <header class="donate-stage__head">
-                <p class="label label--on-dark">Direkt &amp; unkompliziert</p>
                 <h1 class="donate-stage__title" id="donate-title">Jetzt <span class="accent">Spenden</span></h1>
                 <p class="donate-stage__lead">Jede Überweisung hilft uns, unabhängig gegen Desinformation aufzuklären.</p>
             </header>

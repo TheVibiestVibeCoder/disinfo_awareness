@@ -9,6 +9,7 @@
  *   [data-mobile-menu]   menu dialog, opened by [data-menu-open], closed by [data-menu-close]
  *   [data-team-gallery]  capsule gallery                 → moves .is-active between [data-member]
  *   [data-copy="id"]     copies the text of #id          → adds .is-copied briefly
+ *   [data-network]       network graphic                 → sets --near on its [data-near] elements
  */
 
 const DESKTOP_QUERY = window.matchMedia('(min-width: 900px)');
@@ -136,9 +137,51 @@ function initCopyButtons() {
     });
 }
 
+/**
+ * Network graphic (Netzwerk page): the closer the pointer, the more a sector,
+ * its spoke and our hub light up. Sets --near (0 far … 1 on it) on every
+ * [data-near] element, whose position comes from data-x / data-y in SVG units.
+ */
+function initNetworkGraphic() {
+    const REACH = 170; // SVG units (of 600) at which an element starts to react
+
+    document.querySelectorAll('[data-network]').forEach((figure) => {
+        const svg = figure.querySelector('svg');
+        if (!svg) return;
+
+        const items = [...svg.querySelectorAll('[data-near]')].map((el) => ({
+            el,
+            x: Number(el.dataset.x),
+            y: Number(el.dataset.y),
+        }));
+        let frame = 0;
+
+        const setNear = (point) => {
+            items.forEach(({ el, x, y }) => {
+                const near = point ? Math.max(0, 1 - Math.hypot(point.x - x, point.y - y) / REACH) : 0;
+                el.style.setProperty('--near', near.toFixed(3));
+            });
+        };
+
+        figure.addEventListener('pointermove', (event) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const matrix = svg.getScreenCTM();
+                if (matrix) setNear(new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()));
+            });
+        });
+
+        figure.addEventListener('pointerleave', () => {
+            cancelAnimationFrame(frame);
+            setNear(null);
+        });
+    });
+}
+
 initReveal();
 initHeader();
 initNavMenu();
 initMobileMenu();
 initTeamGallery();
 initCopyButtons();
+initNetworkGraphic();

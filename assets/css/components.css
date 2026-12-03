@@ -20,10 +20,6 @@
     color: var(--color-text-muted);
 }
 
-.label--on-dark {
-    color: var(--color-on-inverse-muted);
-}
-
 /* --- Button ------------------------------------------------------------------
    Pills. One rule for the colours:
      .btn--donate   orange — reserved for donating, so it always stands out
@@ -520,4 +516,52 @@ textarea.field__control {
     border-color: var(--color-success);
     background: var(--green-tint);
     color: var(--color-success);
+}
+
+/* --- Photo and text side by side (conference review on home and Netzwerk) -- */
+.recap {
+    padding-top: var(--space-section);
+}
+
+.recap__inner {
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    align-items: center;
+}
+
+.recap__media {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+}
+
+.recap__media img {
+    width: 100%;
+    height: auto;
+}
+
+.recap__body {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+}
+
+.recap__title {
+    font-size: var(--text-display-md);
+}
+
+.recap__text {
+    max-width: 46ch;
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+    .recap__inner {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    }
+}
+
+.recap--flush {
+    padding-top: 0;
 }

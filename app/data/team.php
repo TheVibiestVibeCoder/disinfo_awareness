@@ -21,18 +21,18 @@ return [
         'linkedin' => 'https://www.linkedin.com/in/robert-buchhaus-693284106/',
     ],
     [
+        'name'     => 'Valentin Meixner',
+        'role'     => ['Projektmanagement', '& Workshops'],
+        'image'    => 'team/valentin-meixner',
+        'bio'      => 'Politikwissenschaftler mit Expertise in politischer Kommunikation und Erfahrung in politischer Bildungsarbeit. Er koordiniert unsere Bildungsprojekte, entwickelt interaktive Workshop-Formate und vermittelt Resilienz-Strategien praxisnah und zielgruppengerecht.',
+        'linkedin' => 'https://www.linkedin.com/in/valentin-meixner-9a963a207/',
+    ],
+    [
         'name'     => 'Ivana Damjanovic',
         'role'     => ['Projektmanagement', '& Gender'],
         'image'    => 'team/ivana-damjanovic',
         'bio'      => 'Verantwortlich für Projektsteuerung und Diversity. Sie stellt sicher, dass unsere Aufklärung inklusiv gestaltet ist und unterschiedliche gesellschaftliche Gruppen erreicht.',
         'linkedin' => 'https://www.linkedin.com/in/ivana-damjanovic-463950195/',
-    ],
-    [
-        'name'     => 'Valentin Meixner',
-        'role'     => ['Projektmanagement', '& Workshops'],
-        'image'    => 'team/valentin-meixner',
-        'bio'      => 'Koordination unserer Bildungsprojekte und Konzeption interaktiver Workshop-Formate. Er vermittelt Resilienz-Strategien praxisnah und zielgruppengerecht.',
-        'linkedin' => 'https://www.linkedin.com/in/valentin-meixner-9a963a207/',
     ],
     [
         'name'     => 'Laura Pattiss',

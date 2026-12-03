@@ -3,13 +3,12 @@
  * Home page (index.php), top to bottom:
  *   1. Hero: our main project (the 'featured' one) + the donate button
  *   2. Its five chapters as a strip, each linking into the project page
- *   3. The other projects as cards
- *   4. The upcoming event (only while there is one)
- *   5. Team
+ *   3. Rückblick on the stakeholder conference (app/data/konferenz.php)
+ *   4. The other projects as cards
+ *   5. The upcoming event (only while there is one)
  *   6. Donation teaser
  *
  * @var array      $projects  app/data/projects.php
- * @var array      $team      app/data/team.php
  * @var array|null $event     upcoming_event()
  */
 
@@ -22,7 +21,6 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
 
 <section class="home-hero" aria-labelledby="home-hero-title">
     <div class="home-hero__intro container">
-        <p class="label">Unser Hauptprojekt</p>
         <div class="home-hero__stage">
             <h1 class="home-hero__title" id="home-hero-title">
                 <a href="<?= e($featured['path']) ?>" class="home-hero__link">
@@ -36,7 +34,7 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
         </div>
         <p class="home-hero__lead"><?= e($featured['card']['text']) ?></p>
         <div class="button-row home-hero__actions">
-            <a href="/spenden.php" class="btn btn--donate btn--lg">Jetzt spenden</a>
+            <a href="/kontakt.php?betreff=<?= e($featured['subject']) ?>" class="btn btn--primary btn--lg">Projekt anfragen</a>
             <a href="<?= e($featured['path']) ?>" class="btn btn--outline btn--lg">Projekt ansehen</a>
         </div>
     </div>
@@ -48,7 +46,6 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
                     <a href="<?= e($featured['path']) ?>#kapitel-<?= $i + 1 ?>" class="chapter__link">
                         <?= image($slide['thumb'], '', '3.25rem', ['class' => 'chapter__thumb']) ?>
                         <span class="chapter__text">
-                            <span class="chapter__label"><?= e($slide['label']) ?></span>
                             <span class="chapter__title"><?= e($slide['title']) ?></span>
                         </span>
                         <span class="icon-btn icon-btn--sm chapter__arrow"><?= icon('arrow-up-right') ?></span>
@@ -59,10 +56,25 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
     </nav>
 </section>
 
+<?php $recap = data('konferenz'); ?>
+<section class="recap" aria-labelledby="recap-title">
+    <div class="container recap__inner">
+        <figure class="recap__media fade-in">
+            <?= image($recap['card']['image'], $recap['card']['alt'], '(min-width: 900px) 55vw, 100vw') ?>
+        </figure>
+        <div class="recap__body fade-in delay-1">
+            <h2 class="recap__title" id="recap-title"><?= accent($recap['card']['title'], $recap['card']['accent']) ?></h2>
+            <p class="recap__text"><?= e($recap['card']['text']) ?></p>
+            <a href="<?= e($recap['path']) ?>" class="btn btn--outline btn--lg">
+                <?= e($recap['card']['button']) ?> <?= icon('arrow-right') ?>
+            </a>
+        </div>
+    </div>
+</section>
+
 <section class="section projects" id="projekte" aria-labelledby="projekte-title">
     <div class="container">
         <header class="section-head fade-in">
-            <p class="label">Unsere Arbeit</p>
             <h2 class="section-head__title" id="projekte-title"><?= accent('Weitere Projekte', 'Projekte') ?></h2>
         </header>
         <div class="projects__list">
@@ -82,7 +94,6 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
                     <p class="event__time"><?= e($event['time']) ?></p>
                 </div>
                 <div class="event__body">
-                    <p class="label label--on-dark"><?= e($event['label']) ?></p>
                     <h2 class="event__title" id="event-title"><?= accent($event['title'], $event['accent']) ?></h2>
                     <p class="event__text"><?= e($event['text']) ?></p>
                     <a href="/kontakt.php?betreff=veranstaltung" class="btn btn--light btn--lg">
@@ -94,27 +105,8 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
     </section>
 <?php endif; ?>
 
-<section class="section section--flush-top team" id="team" aria-labelledby="team-title">
-    <div class="container">
-        <header class="section-head section-head--split fade-in">
-            <div>
-                <p class="label">Über uns</p>
-                <h2 class="section-head__title" id="team-title"><?= accent('Das Team', 'Team') ?></h2>
-            </div>
-            <p class="section-head__intro">Expertise in hybriden Bedrohungen, strategischer Kommunikation und Wirtschaftsanalyse. Wir übersetzen komplexe Strukturen in wirksame Aufklärung.</p>
-        </header>
-
-        <ul class="team-gallery" role="list" data-team-gallery>
-            <?php foreach ($team as $i => $member): ?>
-                <?php view('partials/team-card', ['member' => $member, 'active' => $i === 0]) ?>
-            <?php endforeach; ?>
-        </ul>
-    </div>
-</section>
-
 <?php
 view('partials/donate-band', [
-    'label'  => 'Funding & Partner',
     'title'  => 'Demokratie braucht Rückhalt.',
     'accent' => 'Rückhalt',
     'text'   => 'Mit Ihrer Spende ermöglichen Sie unabhängige Aufklärung – österreichweit, niedrigschwellig, wirkungsorientiert.',

@@ -5,7 +5,6 @@
 
 view('partials/hero', [
     'variant' => 'compact',
-    'eyebrow' => 'Informationspflicht',
     'title'   => 'Datenschutz',
     'lead'    => 'Erklärung zur Informationspflicht / Datenschutzerklärung',
 ]);

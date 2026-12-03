@@ -11,7 +11,6 @@ $values = $form['values'];
 
 view('partials/hero', [
     'variant' => 'compact',
-    'eyebrow' => 'Wir freuen uns auf Sie',
     'title'   => 'Kontakt',
 ]);
 ?>

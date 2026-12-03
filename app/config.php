@@ -33,6 +33,7 @@ return [
             'workshop'      => 'Workshop Buchung',
             'presse'        => 'Presse',
             'partnerschaft' => 'Partnerschaft',
+            'netzwerk'      => 'Netzwerk',
         ],
         'rate_limit' => ['max' => 3, 'window' => 600],   // max messages per session per window (seconds)
     ],
