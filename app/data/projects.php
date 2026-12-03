@@ -143,8 +143,8 @@ return [
         // New photos from the EP workshop will replace the current ones.
         'card' => [
             'text'  => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – durch praxisnahe Workshops, die über reine Media Literacy hinausgehen.',
-            'image' => 'projekte/schulprojekte-1',
-            'alt'   => 'Junge Menschen im Gespräch in einem Hörsaal, sie lachen und diskutieren',
+            'image' => 'projekte/schulprojekte-2',
+            'alt'   => 'Workshop in einem Seminarraum, eine Gruppe hört einem Vortrag zu',
         ],
         'meta' => [
             'title'        => 'Schulprojekte – Medienkompetenz der nächsten Generation | Disinfo Awareness',
@@ -189,8 +189,8 @@ return [
         'subject' => 'partnerschaft',
         'card'    => [
             'text'  => 'Diaspora-Communities sind oft besonders exponiert gegenüber gezielter Informationsmanipulation – und werden in der Aufklärungsarbeit häufig vergessen. Wir ändern das.',
-            'image' => 'projekte/diaspora-1',
-            'alt'   => 'Menschen unterschiedlicher Herkunft essen gemeinsam an einem Tisch mit der Aufschrift „Welcome friends“',
+            'image' => 'projekte/diaspora-2',
+            'alt'   => 'Viele Hände liegen übereinander als Zeichen des Zusammenhalts',
         ],
         'meta' => [
             'title'        => 'Diaspora-Aufklärung – Gezielte Unterstützung für exponierte Communities | Disinfo Awareness',
