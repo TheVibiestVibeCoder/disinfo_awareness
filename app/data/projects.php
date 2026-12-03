@@ -190,7 +190,7 @@ return [
         'card'    => [
             'text'  => 'Diaspora-Communities sind oft besonders exponiert gegenüber gezielter Informationsmanipulation – und werden in der Aufklärungsarbeit häufig vergessen. Wir ändern das.',
             'image' => 'projekte/diaspora-1',
-            'alt'   => 'Eine Gruppe Freund:innen sitzt Arm in Arm und blickt in die Ferne',
+            'alt'   => 'Menschen unterschiedlicher Herkunft essen gemeinsam an einem Tisch mit der Aufschrift „Welcome friends“',
         ],
         'meta' => [
             'title'        => 'Diaspora-Aufklärung – Gezielte Unterstützung für exponierte Communities | Disinfo Awareness',
@@ -207,7 +207,7 @@ return [
                     'Bestehende Aufklärungsangebote richten sich fast ausschließlich an <strong>deutschsprachige, akademisch geprägte Zielgruppen</strong>. Diaspora-Communities bleiben strukturell unterversorgt.',
                 ],
                 'image'       => 'projekte/diaspora-1',
-                'alt'         => 'Eine Gruppe Freund:innen sitzt Arm in Arm und blickt in die Ferne',
+                'alt'         => 'Menschen unterschiedlicher Herkunft essen gemeinsam an einem Tisch mit der Aufschrift „Welcome friends“',
                 'image_title' => ['Vergessene', 'Zielgruppe'],
             ],
             [
