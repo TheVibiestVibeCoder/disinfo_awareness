@@ -88,17 +88,36 @@
 }
 
 /* The longest line, AUFKLÄRUNG, is 4.65em wide in Anton: at 20.8cqi it fills
-   the width on phones; on wide screens it is capped. */
+   the width on phones; on wide screens it is capped. The line height comes
+   from --leading-display (1.12), so the dots of Ä don't touch the line above. */
 .feature__title {
     font-size: min(19vw, 8rem);                /* fallback for browsers without cqi */
     font-size: min(20.8cqi, 8rem);
-    line-height: 1.06;
     letter-spacing: 0;
 }
 
+/* Phones: the title keeps some cream around it instead of running edge to
+   edge, and title, text and buttons get room between them. */
+@media (max-width: 599px) {
+    .feature__intro {
+        gap: 1.5rem;
+    }
+
+    .feature__title {
+        font-size: 16.5cqi;
+    }
+}
+
+/* As wide as the longest line, so the photo maps onto the letters. */
 .feature__link {
     display: block;
+    width: fit-content;
+    margin-inline: auto;
     border-radius: var(--radius-md);
+}
+
+.feature__link:focus-visible {
+    outline-color: var(--ink);  /* the text colour is transparent, see below */
 }
 
 .feature__line {
@@ -113,26 +132,30 @@
     padding-left: 0.31em;
 }
 
-/* Photos inside the letters. The title stays real text (search engines, screen
-   readers); browsers without background-clip: text show it in ink. */
+/* One photo inside the letters of both lines: sky above, the horizon in
+   between, the field below. It is drawn 30% wider than the title, which gives
+   it room to drift: main.js sets --parallax from 0 (page top) to 1 (title
+   scrolled away), and the landscape sinks more slowly than the letters rise.
+   The title stays real text (search engines, screen readers); browsers
+   without background-clip: text show it in ink. */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .feature__line {
+    .feature__link {
         background-color: var(--ink);
         background-image: linear-gradient(rgba(36, 36, 36, 0.22), rgba(36, 36, 36, 0.22)), var(--photo-small);
-        background-position: var(--photo-focus);
-        background-size: cover;
+        background-position: 50% calc(88% - 60% * var(--parallax, 0));
+        background-size: 100% 100%, 130% auto;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
         transition: filter var(--duration-slow) var(--ease-out);
     }
 
-    .feature__link:hover .feature__line {
+    .feature__link:hover {
         filter: saturate(1.25) brightness(1.08);
     }
 
     @media (min-width: 900px) {
-        .feature__line {
+        .feature__link {
             background-image: linear-gradient(rgba(36, 36, 36, 0.22), rgba(36, 36, 36, 0.22)), var(--photo);
         }
     }
@@ -151,6 +174,10 @@
 /* Phones: two equal buttons side by side, like a native app — stacked only
    where they don't fit (the smallest screens). */
 @media (max-width: 599px) {
+    .feature__lead {
+        max-width: 32ch;
+    }
+
     .feature__actions {
         width: 100%;
         gap: 0.5rem;
@@ -159,8 +186,10 @@
     .feature__actions .btn {
         flex: 1 1 0;
         min-width: fit-content;
-        padding-inline: 1rem;
-        font-size: var(--text-xs);  /* side by side from 360px wide */
+        min-height: 2.875rem;
+        padding-inline: 0.75rem;
+        font-size: var(--text-xs);  /* side by side from 340px wide */
+        letter-spacing: 0.06em;
     }
 }
 
@@ -178,12 +207,15 @@
     border-top: 1px solid var(--color-line);
 }
 
+/* Swipeable below 1200px: the next chapter peeks in from the right, and dots
+   underneath (.pager, built by main.js) show how many follow. */
 .chapters__list {
     display: flex;
     gap: 0.5rem;
     margin-inline: calc(-1 * var(--gutter));
-    padding: 1rem var(--gutter) 1.25rem;
+    padding: 1rem var(--gutter) 0.25rem;
     overflow-x: auto;
+    overflow-y: hidden;  /* sideways only, see .projects__list */
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
@@ -194,8 +226,12 @@
     display: none;
 }
 
+.chapters .pager {
+    margin-bottom: 0.75rem;
+}
+
 .chapter {
-    flex: 0 0 min(82vw, 19rem);
+    flex: 0 0 min(72vw, 19rem);
     scroll-snap-align: start;
 }
 
@@ -244,6 +280,22 @@
     color: var(--cream);
 }
 
+/* Phones: the room goes to the title. */
+@media (max-width: 599px) {
+    .chapter__arrow {
+        display: none;
+    }
+
+    .chapter__thumb {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .chapter__title {
+        font-size: 0.875rem;
+    }
+}
+
 /* Wide screens: all five chapters in one row — the whole story at a glance. */
 @media (min-width: 1200px) {
     .chapters__list {
@@ -266,15 +318,17 @@
 }
 
 /* --- Further projects ------------------------------------------------------
-   Swipeable on small screens, three columns from 900px. */
+   Swipeable on small screens (a good part of the next card shows, dots below),
+   three columns from 900px. */
 .projects__list {
     display: grid;
-    grid-auto-columns: min(82vw, 22rem);
+    grid-auto-columns: min(76vw, 22rem);
     grid-auto-flow: column;
     gap: 0.875rem;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
+    margin: -0.375rem calc(-1 * var(--gutter));  /* room for the focus ring… */
+    padding: 0.375rem var(--gutter);             /* …without moving the cards */
     overflow-x: auto;
+    overflow-y: hidden;  /* sideways only: a vertical swipe scrolls the page, not the row */
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
@@ -289,13 +343,21 @@
     scroll-snap-align: start;
 }
 
+/* In the swipeable row the cards only fade in: rising from below they would
+   stick out of the row while it clips them. */
+@media (max-width: 899px) {
+    .js .projects__list > .fade-in {
+        transform: none;
+    }
+}
+
 @media (min-width: 900px) {
     .projects__list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-auto-flow: row;
         gap: 1.25rem;
-        margin-inline: 0;
-        padding-inline: 0;
+        margin: 0;
+        padding: 0;
         overflow: visible;
     }
 }
@@ -307,8 +369,8 @@
 
 .event {
     display: grid;
-    gap: clamp(1.75rem, 1rem + 2.5vw, 3rem);
-    padding: clamp(1.75rem, 0.75rem + 4.5vw, 5rem);
+    gap: clamp(1.25rem, 0.6rem + 2.9vw, 3rem);
+    padding: clamp(1.375rem, 0.23rem + 5.07vw, 5rem);
     border-radius: var(--radius-lg);
     background: var(--color-inverse);
     color: var(--color-on-inverse);
@@ -338,7 +400,7 @@
 
 .event__day {
     font-family: var(--font-display);
-    font-size: clamp(4.5rem, 2.4rem + 9vw, 11rem);
+    font-size: clamp(3.5rem, 1.17rem + 10.37vw, 11rem);  /* 56 → 168px */
     line-height: 0.9;
 }
 
@@ -355,7 +417,7 @@
 .event__body {
     display: grid;
     justify-items: start;
-    gap: 1rem;
+    gap: clamp(0.75rem, 0.6rem + 0.6vw, 1rem);
 }
 
 .event__title {
@@ -370,4 +432,10 @@
 
 .event__body .btn {
     margin-top: 0.75rem;
+}
+
+@media (max-width: 599px) {
+    .event__body .btn {
+        margin-top: 0.25rem;
+    }
 }

@@ -45,8 +45,12 @@
     margin-left: auto;
 }
 
+@media (max-width: 599px) {
+    .site-header__logo { font-size: 1.125rem; }
+}
+
 @media (max-width: 359px) {
-    .site-header__logo { font-size: 1.0625rem; }
+    .site-header__logo { font-size: 1rem; }
     .site-header__actions .btn { padding-inline: 0.875rem; }
 }
 
@@ -165,7 +169,9 @@
     padding: 0.2rem 0.55rem;
     border: 1px solid var(--color-line-strong);
     border-radius: var(--radius-pill);
+    font-family: var(--font-body);  /* also inside the Anton links of the menu dialog */
     font-size: 0.6875rem;
+    line-height: 1.4;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -229,8 +235,8 @@
     padding-block: 0.625rem;
     border-bottom: 1px solid var(--color-line);
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 1.2rem + 3vw, 2.5rem);
-    line-height: 1.1;
+    font-size: clamp(1.5rem, 1rem + 3vw, 2.5rem);
+    line-height: var(--leading-display);
     text-transform: uppercase;
 }
 
@@ -267,7 +273,7 @@
 
 /* --- Page header of subpages ----------------------------------------------- */
 .page-hero {
-    padding-block: clamp(2.5rem, 1.2rem + 5vw, 6rem) clamp(2.5rem, 1.5rem + 3.5vw, 5rem);
+    padding-block: clamp(2.5rem, 1.43rem + 4.74vw, 6rem) clamp(2.5rem, 1.78rem + 3.19vw, 5rem);
 }
 
 .page-hero__title {
@@ -323,7 +329,7 @@
 
 .section-head {
     max-width: 52rem;
-    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+    margin-bottom: clamp(2rem, 1.5rem + 2.22vw, 3.5rem);
 }
 
 .section-head__title {
@@ -332,7 +338,7 @@
 
 .section-head__intro {
     max-width: 48ch;
-    margin-top: 1.25rem;
+    margin-top: clamp(0.875rem, 0.7rem + 0.8vw, 1.25rem);
     font-size: var(--text-lead);
     color: var(--color-text-muted);
 }

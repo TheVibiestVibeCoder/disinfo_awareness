@@ -13,7 +13,7 @@ view('partials/hero', [
 
 <section class="team" aria-label="Teammitglieder">
     <div class="container">
-        <ul class="team-gallery" role="list" data-team-gallery>
+        <ul class="team-gallery" role="list" data-team-gallery data-carousel>
             <?php foreach ($team as $i => $member): ?>
                 <?php view('partials/team-card', ['member' => $member, 'active' => $i === 0]) ?>
             <?php endforeach; ?>

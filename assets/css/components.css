@@ -118,6 +118,25 @@
     width: 100%;
 }
 
+/* Phones: slimmer buttons, still at least 44px tall to tap. */
+@media (max-width: 599px) {
+    .btn {
+        min-height: 2.75rem;
+        padding: 0.625rem 1.25rem;
+    }
+
+    .btn--lg {
+        min-height: 3rem;
+        padding-inline: 1.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .btn--sm {
+        min-height: 2.375rem;
+        padding: 0.375rem 1rem;
+    }
+}
+
 .button-row {
     display: flex;
     flex-wrap: wrap;
@@ -147,6 +166,18 @@
     height: 1.25rem;
 }
 
+@media (max-width: 599px) {
+    .icon-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .icon-btn .icon {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+}
+
 .icon-btn--sm {
     width: 2.25rem;
     height: 2.25rem;
@@ -155,6 +186,40 @@
 .icon-btn--sm .icon {
     width: 1rem;
     height: 1rem;
+}
+
+/* --- Pager: dots under a swipeable row ---------------------------------------
+   Built by main.js for every [data-carousel] and shown only while the row is
+   wider than the screen. They say "there is more", show where you are, and a
+   tap jumps to that card. The active dot stretches into a pill. */
+.pager {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+.pager[hidden] {
+    display: none;
+}
+
+.pager__dot {
+    display: grid;
+    place-items: center;
+    padding: 0.5rem 0.1875rem;
+}
+
+.pager__dot::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-line-strong);
+    transition: width var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+.pager__dot.is-active::before {
+    width: 1.5rem;
+    background: var(--ink);
 }
 
 /* --- Inline text link ------------------------------------------------------ */
@@ -213,7 +278,7 @@
     flex: 1;
     flex-direction: column;
     gap: 0.75rem;
-    padding: 1.25rem 0.875rem 0.875rem;
+    padding: 1.25rem 1rem 1rem;
 }
 
 .project-card__title {
@@ -277,7 +342,7 @@
 
 .cta__text {
     max-width: 44ch;
-    margin: 1.25rem 0 2rem;
+    margin: clamp(0.875rem, 0.7rem + 0.8vw, 1.25rem) 0 clamp(1.5rem, 1.25rem + 1vw, 2rem);
     font-size: var(--text-lead);
     color: var(--color-text-muted);
 }
@@ -294,7 +359,7 @@
     justify-items: center;
     gap: 1.25rem;
     overflow: hidden;
-    padding: clamp(3.5rem, 2rem + 6vw, 7.5rem) clamp(1.25rem, 0.5rem + 4vw, 5rem);
+    padding: clamp(2.75rem, 1.2rem + 6.9vw, 7.5rem) clamp(1.25rem, 0.5rem + 4vw, 5rem);
     border-radius: var(--radius-lg);
     background: var(--ink) var(--photo) center / cover no-repeat;
     color: var(--color-on-inverse);

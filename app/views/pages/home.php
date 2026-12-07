@@ -16,8 +16,9 @@
 $featured = current(array_filter($projects, static fn (array $project): bool => !empty($project['featured'])));
 $others   = array_values(array_filter($projects, static fn (array $project): bool => empty($project['featured'])));
 
-// Photos inside the letters of the main project's title, one per line (slide index, focus point).
-$titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
+// One photo runs through all letters of the main project's title and drifts
+// while scrolling: the rural landscape of the first chapter.
+$titlePhoto = $featured['slides'][0]['image'];
 ?>
 
 <section class="motto" aria-labelledby="motto-title">
@@ -51,11 +52,9 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
         <p class="label">Unser Hauptprojekt</p>
         <div class="feature__stage">
             <h2 class="feature__title" id="feature-title">
-                <a href="<?= e($featured['path']) ?>" class="feature__link">
-                    <?php foreach ($featured['title'] as $i => $line): ?>
-                        <?php [$slide, $focus] = $titlePhotos[$i % count($titlePhotos)]; ?>
-                        <?php $photo = $featured['slides'][$slide]['image']; ?>
-                        <span class="<?= e(class_names('feature__line', str_ends_with($line, '-') ? 'feature__line--hyphen' : null)) ?>" style="--photo: url('<?= e(image_url($photo, 1600)) ?>'); --photo-small: url('<?= e(image_url($photo, 800)) ?>'); --photo-focus: <?= e($focus) ?>"><?= e($line) ?></span>
+                <a href="<?= e($featured['path']) ?>" class="feature__link" style="--photo: url('<?= e(image_url($titlePhoto, 1600)) ?>'); --photo-small: url('<?= e(image_url($titlePhoto, 800)) ?>')" data-parallax>
+                    <?php foreach ($featured['title'] as $line): ?>
+                        <span class="<?= e(class_names('feature__line', str_ends_with($line, '-') ? 'feature__line--hyphen' : null)) ?>"><?= e($line) ?></span>
                     <?php endforeach; ?>
                 </a>
             </h2>
@@ -68,7 +67,7 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
     </div>
 
     <nav class="chapters container" aria-label="<?= e($featured['name']) ?> in fünf Schritten">
-        <ol class="chapters__list" role="list">
+        <ol class="chapters__list" role="list" data-carousel>
             <?php foreach ($featured['slides'] as $i => $slide): ?>
                 <li class="chapter">
                     <a href="<?= e($featured['path']) ?>#kapitel-<?= $i + 1 ?>" class="chapter__link">
@@ -89,7 +88,7 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
         <header class="section-head fade-in">
             <h2 class="section-head__title" id="projekte-title"><?= accent('Weitere Projekte', 'Projekte') ?></h2>
         </header>
-        <div class="projects__list">
+        <div class="projects__list" data-carousel>
             <?php foreach ($others as $i => $project): ?>
                 <?php view('partials/project-card', ['project' => $project, 'delay' => $i]) ?>
             <?php endforeach; ?>
