@@ -9,6 +9,8 @@
 view('partials/hero', [
     'title'   => $konferenz['title'],
     'lead'    => $konferenz['lead'],
+    'image'   => $konferenz['hero']['image'],
+    'alt'     => $konferenz['hero']['alt'],
 ]);
 ?>
 
@@ -57,6 +59,6 @@ view('partials/cta', [
 view('partials/donate-band', [
     'title'  => 'Demokratie ist kein Selbstläufer.',
     'accent' => 'Selbstläufer',
-    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – unabhängig, unbestechlich, wirkungsorientiert.',
+    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – in Gemeinden, Schulen und Communities in ganz Österreich.',
     'button' => 'Jetzt spenden',
 ]);

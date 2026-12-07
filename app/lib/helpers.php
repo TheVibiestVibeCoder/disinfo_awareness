@@ -139,11 +139,32 @@ function image_variants(string $name): array
 }
 
 /**
+ * Notes that the current page shows a photo, or returns every stock photo
+ * the page has shown so far (called with no argument): their entries from
+ * app/data/bildnachweise.php. The footer lists them, so every photo shown
+ * through image() or image_url() is credited without anyone remembering to.
+ *
+ * @return array<string, array{0: string, 1: string, 2: string}>  photo name => [photographer, source, link]
+ */
+function photo_credits(?string $name = null): array
+{
+    static $shown = [];
+
+    if ($name === null) {
+        return array_intersect_key(data('bildnachweise'), $shown);
+    }
+    $shown[$name] = true;
+
+    return [];
+}
+
+/**
  * URL of the smallest variant of a photo that is at least $width pixels wide
  * (or the largest there is) — for CSS backgrounds, which have no srcset.
  */
 function image_url(string $name, int $width): string
 {
+    photo_credits($name);
     $variants = image_variants($name);
     foreach ($variants as $variantWidth => $path) {
         if ($variantWidth >= $width) {
@@ -163,6 +184,7 @@ function image_url(string $name, int $width): string
  */
 function image(string $name, string $alt, string $sizes, array $attributes = []): string
 {
+    photo_credits($name);
     $variants = image_variants($name);
     $largest  = end($variants);
     [$width, $height] = getimagesize(ROOT_PATH . '/assets/' . $largest) ?: [0, 0];
@@ -172,7 +194,8 @@ function image(string $name, string $alt, string $sizes, array $attributes = [])
         $srcset[] = asset($path) . " {$variantWidth}w";
     }
 
-    $attributes = [
+    // The caller's attributes come first, so they can override the defaults ('loading').
+    $attributes += [
         'src'      => asset($largest),
         'srcset'   => implode(', ', $srcset),
         'sizes'    => $sizes,
@@ -181,7 +204,7 @@ function image(string $name, string $alt, string $sizes, array $attributes = [])
         'height'   => (string) $height,
         'loading'  => 'lazy',
         'decoding' => 'async',
-    ] + $attributes;
+    ];
 
     $html = '<img';
     foreach ($attributes as $key => $value) {

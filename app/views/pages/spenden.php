@@ -58,6 +58,6 @@ $bankFields = [
 <section class="section donate-why" aria-labelledby="donate-why-title">
     <div class="container donate-why__inner fade-in">
         <h2 class="donate-why__title" id="donate-why-title"><?= accent('Warum Ihre Spende zählt', 'zählt') ?></h2>
-        <p class="donate-why__text">Desinformation unterhöhlt leise Vertrauen und macht Fakten verhandelbar. Als gemeinnütziger Verein ohne staatliche Kernfinanzierung halten uns Spenden wie Ihre unabhängig und handlungsfähig. <strong>Jede Überweisung ist ein direktes Bekenntnis zur Demokratie.</strong></p>
+        <p class="donate-why__text">Desinformation spaltet, verunsichert und untergräbt das Vertrauen in Fakten und Institutionen. Als gemeinnütziger Verein sind wir auf Spenden angewiesen. Sie ermöglichen uns, unabhängig zu bleiben und dorthin zu gehen, wo Aufklärung gebraucht wird: in Gemeinden, Schulen und Communities. <strong>Jede Spende stärkt den Zusammenhalt in unserer Gesellschaft.</strong></p>
     </div>
 </section>

@@ -1,9 +1,10 @@
 <?php
 /**
  * Home page (index.php), top to bottom:
- *   1. Hero: our main project (the 'featured' one) + the donate button
- *   2. Its five chapters as a strip, each linking into the project page
- *   3. Rückblick on the stakeholder conference (app/data/konferenz.php)
+ *   1. Our motto, set large
+ *   2. Rückblick on the stakeholder conference (app/data/konferenz.php)
+ *   3. Our main project (the 'featured' one): its title in photos, and its
+ *      five chapters as a strip, each linking into the project page
  *   4. The other projects as cards
  *   5. The upcoming event (only while there is one)
  *   6. Donation teaser
@@ -15,25 +16,52 @@
 $featured = current(array_filter($projects, static fn (array $project): bool => !empty($project['featured'])));
 $others   = array_values(array_filter($projects, static fn (array $project): bool => empty($project['featured'])));
 
-// Photos inside the letters of the hero title, one per line (slide index, focus point).
+// Photos inside the letters of the main project's title, one per line (slide index, focus point).
 $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
 ?>
 
-<section class="home-hero" aria-labelledby="home-hero-title">
-    <div class="home-hero__intro container">
-        <div class="home-hero__stage">
-            <h1 class="home-hero__title" id="home-hero-title">
-                <a href="<?= e($featured['path']) ?>" class="home-hero__link">
+<section class="motto" aria-labelledby="motto-title">
+    <div class="container">
+        <h1 class="motto__title" id="motto-title">
+            <span class="motto__line"><span class="motto__word">Desinformation</span> <span class="motto__word accent">erkennen.</span></span>
+            <span class="motto__line"><span class="motto__word">Demokratie</span> <span class="motto__word accent">stärken.</span></span>
+        </h1>
+    </div>
+</section>
+
+<?php $recap = data('konferenz'); ?>
+<section class="recap recap--flush recap--quiet" aria-labelledby="recap-title">
+    <div class="container recap__inner">
+        <figure class="recap__media fade-in">
+            <?= image($recap['card']['image'], $recap['card']['alt'], '(min-width: 900px) 55vw, 100vw') ?>
+        </figure>
+        <div class="recap__body fade-in delay-1">
+            <p class="label">Rückblick · 27. November 2026</p>
+            <h2 class="recap__title" id="recap-title"><?= accent($recap['card']['title'], 'Stakeholder-Konferenz') ?></h2>
+            <p class="recap__text"><?= e($recap['card']['text']) ?></p>
+            <a href="<?= e($recap['path']) ?>" class="btn btn--outline btn--lg">
+                <?= e($recap['card']['button']) ?> <?= icon('arrow-right') ?>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="feature" aria-labelledby="feature-title">
+    <div class="feature__intro container">
+        <p class="label">Unser Hauptprojekt</p>
+        <div class="feature__stage">
+            <h2 class="feature__title" id="feature-title">
+                <a href="<?= e($featured['path']) ?>" class="feature__link">
                     <?php foreach ($featured['title'] as $i => $line): ?>
                         <?php [$slide, $focus] = $titlePhotos[$i % count($titlePhotos)]; ?>
                         <?php $photo = $featured['slides'][$slide]['image']; ?>
-                        <span class="<?= e(class_names('home-hero__line', str_ends_with($line, '-') ? 'home-hero__line--hyphen' : null)) ?>" style="--photo: url('<?= e(image_url($photo, 1600)) ?>'); --photo-small: url('<?= e(image_url($photo, 800)) ?>'); --photo-focus: <?= e($focus) ?>"><?= e($line) ?></span>
+                        <span class="<?= e(class_names('feature__line', str_ends_with($line, '-') ? 'feature__line--hyphen' : null)) ?>" style="--photo: url('<?= e(image_url($photo, 1600)) ?>'); --photo-small: url('<?= e(image_url($photo, 800)) ?>'); --photo-focus: <?= e($focus) ?>"><?= e($line) ?></span>
                     <?php endforeach; ?>
                 </a>
-            </h1>
+            </h2>
         </div>
-        <p class="home-hero__lead"><?= e($featured['card']['text']) ?></p>
-        <div class="button-row home-hero__actions">
+        <p class="feature__lead"><?= e($featured['card']['text']) ?></p>
+        <div class="button-row feature__actions">
             <a href="/kontakt.php?betreff=<?= e($featured['subject']) ?>" class="btn btn--primary btn--lg">Projekt anfragen</a>
             <a href="<?= e($featured['path']) ?>" class="btn btn--outline btn--lg">Projekt ansehen</a>
         </div>
@@ -54,22 +82,6 @@ $titlePhotos = [[0, 'center 58%'], [1, 'center 82%']];
             <?php endforeach; ?>
         </ol>
     </nav>
-</section>
-
-<?php $recap = data('konferenz'); ?>
-<section class="recap" aria-labelledby="recap-title">
-    <div class="container recap__inner">
-        <figure class="recap__media fade-in">
-            <?= image($recap['card']['image'], $recap['card']['alt'], '(min-width: 900px) 55vw, 100vw') ?>
-        </figure>
-        <div class="recap__body fade-in delay-1">
-            <h2 class="recap__title" id="recap-title"><?= accent($recap['card']['title'], $recap['card']['accent']) ?></h2>
-            <p class="recap__text"><?= e($recap['card']['text']) ?></p>
-            <a href="<?= e($recap['path']) ?>" class="btn btn--outline btn--lg">
-                <?= e($recap['card']['button']) ?> <?= icon('arrow-right') ?>
-            </a>
-        </div>
-    </div>
 </section>
 
 <section class="section projects" id="projekte" aria-labelledby="projekte-title">

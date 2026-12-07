@@ -3,6 +3,64 @@
    the reasons.
    ========================================================================== */
 
+/* --- Header graphic: an abstract web of points beside the title -------------
+   Decoration only. The orange points send out a soft ring now and then. */
+.web {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+}
+
+.web__link {
+    stroke: var(--ink);
+    stroke-opacity: 0.16;
+    stroke-width: 1.25;
+}
+
+.web__link--hot {
+    stroke: var(--orange);
+    stroke-opacity: 0.5;
+}
+
+.web__node {
+    fill: var(--ink);
+}
+
+.web__node--hot {
+    fill: var(--orange);
+}
+
+.web__pulse {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: web-pulse 3.2s var(--ease-out) infinite;
+}
+
+@keyframes web-pulse {
+    0%   { opacity: 0.7; transform: scale(1); }
+    70%  { opacity: 0;   transform: scale(3.2); }
+    100% { opacity: 0;   transform: scale(3.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .web__pulse {
+        display: none;
+    }
+}
+
+@media (max-width: 899px) {
+    .page-hero__graphic {
+        max-width: 26rem;
+    }
+}
+
 /* --- Opening statement: warm card, title and text side by side -------------
    A soft tint of the accent: stands out from the cream page without being a
    dark panel (and without being "filled orange", which means donate). */

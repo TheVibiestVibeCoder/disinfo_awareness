@@ -29,15 +29,15 @@ return [
         'featured' => true,  // our main project: opens the home page
         'subject'  => 'workshop',
         'card'     => [
-            'text' => 'Desinformation unterscheidet nicht zwischen Stadt und Land – die Abwehr sollte das auch nicht. Wir schulen Multiplikator:innen vor Ort, damit Resilienz auch abseits urbaner Zentren entsteht.',
+            'text' => 'Desinformation unterscheidet nicht zwischen Stadt und Land – die Abwehr sollte das auch nicht. Wir gewinnen Multiplikator:innen vor Ort, damit Resilienz auch abseits urbaner Zentren entsteht.',
         ],
         'meta' => [
             'title'        => 'Gemeinde-Aufklärung – Resilienz abseits urbaner Zentren | Disinfo Awareness',
             'og_title'     => 'Gemeinde-Aufklärung – Resilienz abseits urbaner Zentren',
-            'description'  => 'Wir schulen Multiplikator:innen vor Ort, damit Resilienz gegen Desinformation auch abseits urbaner Zentren entsteht. Gemeinde-Aufklärung in ländlichen Regionen.',
+            'description'  => 'Wir gewinnen Multiplikator:innen vor Ort, damit Resilienz gegen Desinformation auch abseits urbaner Zentren entsteht. Gemeinde-Aufklärung in ländlichen Regionen.',
             'og_image_alt' => 'Gemeinde-Aufklärung gegen Desinformation',
         ],
-        'lead'   => 'Desinformation unterscheidet nicht zwischen Stadt und Land – die Abwehr sollte das auch nicht. Wir schulen Multiplikator:innen vor Ort.',
+        'lead'   => 'Desinformation unterscheidet nicht zwischen Stadt und Land – die Abwehr sollte das auch nicht. Wir gewinnen Multiplikator:innen vor Ort.',
         // The project description as five slides. Photos 1–4 are Unsplash placeholders
         // until photos from our own events are chosen.
         'slides' => [
@@ -47,39 +47,35 @@ return [
                 'image'  => 'gemeinde/slide-1',
                 'thumb'  => 'gemeinde/thumb-1',
                 'alt'    => 'Weite Felder mit einem Bauernhof unter dem Abendhimmel',
-                'credit' => 'Foto: Michael Pointner / Unsplash',
-            ],
+                            ],
             [
                 'title'  => 'Wir kommen in die Gemeinde',
                 'text'   => 'Wir gehen in den Gemeindesaal, ins Vereinslokal und an den Stammtisch, also dorthin, wo Information über persönliche Gespräche läuft.',
                 'image'  => 'gemeinde/slide-2',
                 'thumb'  => 'gemeinde/thumb-2',
                 'alt'    => 'Rustikale Gaststube mit Holztischen und Bleiglasfenstern',
-                'credit' => 'Foto: Tim Raderschad / Unsplash',
+                            ],
+            [
+                'title' => 'Dialog statt Frontalvortrag',
+                'text'  => 'Uns geht es nicht um Debatten über richtig oder falsch. Wir sprechen über Themen, vermitteln Wissen und machen Akteure, Mechanismen und das System dahinter verständlich. Der Austausch ist uns dabei viel wert, denn gerade in polarisierten Zeiten braucht es das Gespräch.',
+                'image' => 'gemeinde/slide-3',
+                'thumb' => 'gemeinde/thumb-3',
+                'alt'   => 'Mehrere Menschen sitzen an einem Holztisch, man sieht Hände mit Stift und Notizblock',
             ],
             [
-                'title'  => 'Vertrauen ist der Hebel',
-                'text'   => 'Wir schulen Bürgermeister:innen, Gemeinderät:innen, Vereinsvorstände, Lehrkräfte und interessierte Bürger:innen, die ihr Wissen glaubwürdig weitertragen.',
-                'image'  => 'gemeinde/slide-3',
-                'thumb'  => 'gemeinde/thumb-3',
-                'alt'    => 'Ältere Frau im Gespräch an einem Tisch',
-                'credit' => 'Foto: Age Cymru / Unsplash',
+                'title' => 'Vertrauen ist der Hebel',
+                'text'  => 'Wir gewinnen Multiplikator:innen vor Ort: Bürgermeister:innen, Gemeinderät:innen, Vereinsvorstände, Lehrkräfte und Bürger:innen, denen der Zusammenhalt nicht egal ist und die ihr Wissen glaubwürdig weitertragen. Mit ihnen bauen wir ein Netzwerk auf, das das Thema langfristig in der Gemeinde hält.',
+                'image' => 'gemeinde/slide-4',
+                'thumb' => 'gemeinde/thumb-4',
+                'alt'   => 'Ältere Frau im Gespräch an einem Tisch',
             ],
             [
-                'title'  => 'Dialog statt Frontalvortrag',
-                'text'   => 'Es gibt keinen Frontalunterricht. Anhand regionaler Beispiele tauschen sich die Teilnehmenden aus und lernen, manipulative Muster selbst zu erkennen.',
-                'image'  => 'gemeinde/slide-4',
-                'thumb'  => 'gemeinde/thumb-4',
-                'alt'    => 'Menschen diskutieren an einem großen Tisch',
-                'credit' => 'Foto: Redd Francisco / Unsplash',
-            ],
-            [
-                'title'  => 'Resilienz, die bleibt',
-                'text'   => 'Das Wissen wandert in Familie, Verein und Gemeinderat und stärkt so ganze Ortschaften.',
-                'image'  => 'gemeinde/slide-5',
-                'thumb'  => 'gemeinde/thumb-5',
-                'alt'    => 'Vortrag von Disinfo Awareness über ausländische Informationsmanipulation vor Publikum',
-                'credit' => null,  // our own photo
+                'title' => 'Resilienz, die bleibt',
+                'text'  => 'Das Wissen wandert in Familie, Verein und Gemeinderat und stärkt so ganze Ortschaften.',
+                'image' => 'gemeinde/slide-5',
+                'thumb' => 'gemeinde/thumb-5',
+                'alt'   => 'Markus Schwinghammer von Disinfo Awareness hält einen Vortrag über ausländische Informationsmanipulation',
+                'focus' => '80% center',  // keeps the speaker in view when the photo is cropped
             ],
         ],
         'cta' => [
@@ -95,22 +91,23 @@ return [
         'title'   => ['NGO-', 'Business'],
         'subject' => 'partnerschaft',
         'card'    => [
-            'text'  => 'Eine österreichweite Kampagne nutzt parlamentarische Anfragen der FPÖ gezielt gegen den Zivilsektor. Wir zeigen datengetrieben, was dahintersteckt.',
+            'text'  => 'Eine österreichweite Kampagne nutzt parlamentarische Anfragen gezielt gegen den Zivilsektor. Wir zeigen datengetrieben, was dahintersteckt.',
             'image' => 'projekte/ngobusiness-1',
             'alt'   => 'Pallas-Athene-Brunnen vor dem österreichischen Parlament in Wien',
         ],
         'meta' => [
             'title'        => 'NGO-Business – Parlamentarische Anfragen als Instrument | Disinfo Awareness',
             'og_title'     => 'NGO-Business – Parlamentarische Anfragen als Instrument',
-            'description'  => 'Eine koordinierte Kampagne nutzt parlamentarische Anfragen der FPÖ gezielt gegen den Zivilsektor. Disinfo Awareness zeigt datengetrieben, was dahintersteckt.',
+            'description'  => 'Eine österreichweite Kampagne nutzt parlamentarische Anfragen gezielt gegen den Zivilsektor. Disinfo Awareness zeigt datengetrieben, was dahintersteckt.',
             'og_image_alt' => 'NGO-Business Analyse',
         ],
-        'lead'     => 'Eine österreichweite Kampagne nutzt parlamentarische Anfragen der FPÖ gezielt gegen den Zivilsektor. Wir zeigen datengetrieben, was dahintersteckt.',
+        'lead'     => 'Eine österreichweite Kampagne nutzt parlamentarische Anfragen gezielt gegen den Zivilsektor. Wir zeigen datengetrieben, was dahintersteckt.',
         'sections' => [
             [
                 'title' => 'Koordinierter Druck auf den Zivilsektor',
                 'text'  => [
-                    'Seit 2025 häufen sich parlamentarische Anfragen, die gezielt auf NGOs und zivilgesellschaftliche Organisationen abzielen – nicht zur parlamentarischen Kontrolle, sondern zur <strong>Stigmatisierung des gesamten Sektors</strong>.',
+                    'Unter dem Schlagwort „NGO-Business“ werden gemeinnützige Organisationen als Geschäft auf Kosten der Allgemeinheit dargestellt.',
+                    'Seit 2025 häufen sich parlamentarische Anfragen, die gezielt auf NGOs und zivilgesellschaftliche Organisationen abzielen – nicht zur parlamentarischen Kontrolle, sondern zur <strong>Stigmatisierung des gesamten Sektors</strong>, als Teil einer Welle, die wir derzeit in ganz Europa gegen die Zivilgesellschaft beobachten.',
                     'Das Muster ist systematisch: ähnliche Anfragetexte, koordinierte Medienverwertung, strategisches Framing. Wir dokumentieren und analysieren diese Kampagne.',
                 ],
                 'image'       => 'projekte/ngobusiness-1',
@@ -122,6 +119,7 @@ return [
                 'text'  => [
                     'Wir werten Anfragetexte, Zeitpunkte und Medienberichterstattung systematisch aus und machen Muster sichtbar, die im einzelnen Dokument nicht erkennbar sind.',
                     'Ein geschwächter Zivilsektor ist ein geschwächtes demokratisches System. Unsere Dokumentation gibt NGOs und der Öffentlichkeit eine fundierte Grundlage – <strong>transparent, quellenbasiert, widerlegbar</strong>.',
+                    'Darüber hinaus arbeiten wir gerne mit NGOs und der Zivilgesellschaft zusammen: Wir <strong>schulen Organisationen darin, sich vor gezielten Angriffen koordinierter Akteure zu schützen</strong>.',
                 ],
                 'image'       => 'projekte/ngobusiness-2',
                 'alt'         => 'Grüne Zeichenkolonnen auf einem dunklen Bildschirm',
@@ -130,7 +128,7 @@ return [
         ],
         'cta' => [
             'title'  => 'Mehr erfahren',
-            'text'   => 'Sie sind Teil des Zivilsektors oder möchten unsere Analyse unterstützen? Melden Sie sich.',
+            'text'   => 'Sie sind Teil des Zivilsektors, interessieren sich für eine Schulung oder möchten unsere Analyse unterstützen? Melden Sie sich.',
             'button' => 'Kontakt aufnehmen',
         ],
     ],
@@ -142,17 +140,17 @@ return [
         'subject' => 'workshop',
         // New photos from the EP workshop will replace the current ones.
         'card' => [
-            'text'  => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – durch praxisnahe Workshops, die über reine Media Literacy hinausgehen.',
-            'image' => 'projekte/schulprojekte-2',
-            'alt'   => 'Workshop in einem Seminarraum, eine Gruppe hört einem Vortrag zu',
+            'text'  => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – mit Workshops an Schulen und Schulungen für Multiplikator:innen der Jugend- und Bildungsarbeit.',
+            'image' => 'projekte/schulprojekte-cover',
+            'alt'   => 'Workshop von Disinfo Awareness: Ein Referent spricht vor jungen Zuhörer:innen, auf dem Bildschirm ein Spiel über Verschwörungserzählungen',
         ],
         'meta' => [
             'title'        => 'Schulprojekte – Medienkompetenz der nächsten Generation | Disinfo Awareness',
             'og_title'     => 'Schulprojekte – Medienkompetenz der nächsten Generation',
-            'description'  => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – durch praxisnahe Workshops, die über reine Media Literacy hinausgehen. Österreichweit.',
+            'description'  => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – mit Workshops an Schulen und Schulungen für Multiplikator:innen der Jugend- und Bildungsarbeit. Österreichweit.',
             'og_image_alt' => 'Schulprojekte gegen Desinformation',
         ],
-        'lead'     => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – durch praxisnahe Workshops, die über reine Media Literacy hinausgehen.',
+        'lead'     => 'Wir stärken junge Menschen im kritischen Umgang mit Informationen – mit Workshops an Schulen und Schulungen für Multiplikator:innen der Jugend- und Bildungsarbeit.',
         'sections' => [
             [
                 'title' => 'Warum Schulen?',
@@ -161,23 +159,24 @@ return [
                     'Wer früh lernt, manipulative Muster zu erkennen, trägt dieses Wissen ein Leben lang – und gibt es weiter. <strong>Der Multiplikator-Effekt in Schulen ist enorm.</strong>',
                 ],
                 'image'       => 'projekte/schulprojekte-1',
-                'alt'         => 'Junge Menschen im Gespräch in einem Hörsaal, sie lachen und diskutieren',
+                'alt'         => 'Leerer Unterrichtsraum mit gelben Stühlen an einem Tisch vor einem Whiteboard',
                 'image_title' => ['Wissen für', 'die Zukunft'],
             ],
             [
-                'title' => 'Mehr als Media Literacy',
+                'title' => 'Mehr als Medienkompetenz',
                 'text'  => [
-                    'Unsere Workshops erklären, <strong>warum</strong> Desinformation funktioniert – welche psychologischen Mechanismen sie nutzt, welche Akteure dahinterstecken und wie man sich schützt, ohne in Zynismus zu verfallen.',
+                    'Quellen prüfen allein reicht nicht. Unsere Workshops zeigen, <strong>warum</strong> Desinformation wirkt: welche psychologischen Mechanismen sie nutzt, wer dahintersteckt und wie man sich davor schützt.',
                     'Interaktive Einheiten von 2–4 Stunden, angepasst ab der 5. Schulstufe. Wir kommen zu euch – österreichweit.',
+                    'Außerdem schulen wir <strong>Multiplikator:innen der Jugend- und Bildungsarbeit</strong>: Lehrkräfte, Jugendarbeiter:innen und Trainer:innen, die das Wissen in ihre eigene Arbeit mitnehmen.',
                 ],
-                'image'       => 'projekte/schulprojekte-2',
-                'alt'         => 'Workshop in einem Seminarraum, eine Gruppe hört einem Vortrag zu',
+                'image'       => 'projekte/schulprojekte-cover',
+                'alt'         => 'Workshop von Disinfo Awareness: Ein Referent spricht vor jungen Zuhörer:innen, auf dem Bildschirm ein Spiel über Verschwörungserzählungen',
                 'image_title' => ['Praxis &', 'Interaktion'],
             ],
         ],
         'cta' => [
             'title'  => 'Workshop anfragen',
-            'text'   => 'Sie sind Lehrkraft oder Schulleitung und möchten einen Workshop buchen? Wir melden uns bei Ihnen.',
+            'text'   => 'Sie sind Lehrkraft, Schulleitung oder in der Jugend- und Bildungsarbeit tätig und möchten einen Workshop buchen? Wir melden uns bei Ihnen.',
             'button' => 'Anfrage senden',
         ],
     ],
@@ -201,20 +200,20 @@ return [
         'lead'     => 'Diaspora-Communities sind oft besonders exponiert gegenüber gezielter Informationsmanipulation – und werden in der Aufklärungsarbeit häufig vergessen. Wir ändern das.',
         'sections' => [
             [
-                'title' => 'Besondere Verwundbarkeit',
+                'title' => 'Zwischen zwei Informationsräumen',
                 'text'  => [
-                    'Diaspora-Communities bewegen sich in zwei Informationsräumen gleichzeitig: dem Herkunftsland und dem Aufnahmeland. Staatliche Akteure nutzen diesen doppelten Raum gezielt aus – häufig mit Inhalten in der Herkunftssprache, die auf westliche Faktenchecks nie stoßen.',
-                    'Bestehende Aufklärungsangebote richten sich fast ausschließlich an <strong>deutschsprachige, akademisch geprägte Zielgruppen</strong>. Diaspora-Communities bleiben strukturell unterversorgt.',
+                    'Diaspora-Communities bewegen sich in zwei Informationsräumen gleichzeitig: dem ihres Herkunftslands und dem in Österreich. Staatliche Akteure nutzen das gezielt aus – oft mit Inhalten in der Muttersprache und in Kanälen, auf die von außen kaum jemand schaut.',
+                    'Die meisten Aufklärungsangebote gibt es <strong>nur auf Deutsch</strong>, und sie erreichen vor allem Menschen, die sich ohnehin schon damit beschäftigen. Viele Communities kommen darin schlicht nicht vor.',
                 ],
                 'image'       => 'projekte/diaspora-1',
-                'alt'         => 'Menschen unterschiedlicher Herkunft essen gemeinsam an einem Tisch mit der Aufschrift „Welcome friends“',
+                'alt'         => 'Eine Hand scrollt auf dem Smartphone durch russischsprachige Telegram-Kanäle',
                 'image_title' => ['Vergessene', 'Zielgruppe'],
             ],
             [
                 'title' => 'Unser Ansatz',
                 'text'  => [
-                    'Wir arbeiten mit Community-Organisationen, Vereinen und Kultureinrichtungen zusammen, die das Vertrauen ihrer jeweiligen Communities bereits genießen – denn Aufklärung funktioniert nur über Vertrauen.',
-                    'Gemeinsam entwickeln wir <strong>maßgeschneiderte, mehrsprachige</strong> Workshop-Formate und Aufklärungsmaterialien – niedrigschwellig und kulturell sensibel.',
+                    'Wir arbeiten mit Community-Organisationen, Vereinen und Kultureinrichtungen zusammen. Sie genießen nicht nur das Vertrauen ihrer Communities, sie bringen auch viel Wissen und Erfahrung aus ihrer eigenen Vereinsarbeit mit: Sie wissen, welche Themen gerade bewegen, und schauen in Räume, in die wir selbst keinen Einblick haben. Deshalb ist uns der <strong>Austausch auf Augenhöhe</strong> so wichtig.',
+                    'Gemeinsam entwickeln wir <strong>zielorientierte Workshop-Formate</strong> und Materialien, die interkulturell verankert sind.',
                 ],
                 'image'       => 'projekte/diaspora-2',
                 'alt'         => 'Viele Hände liegen übereinander als Zeichen des Zusammenhalts',

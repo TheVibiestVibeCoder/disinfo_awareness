@@ -8,8 +8,7 @@
 ?>
 <article class="project-card <?= fade_in($delay) ?>">
     <div class="project-card__media">
-        <?= image($project['card']['image'], $project['card']['alt'], '(min-width: 900px) 30vw, 85vw') ?>
-    </div>
+        <?= image($project['card']['image'], $project['card']['alt'], '(min-width: 900px) 30vw, 85vw') ?>    </div>
     <div class="project-card__body">
         <h3 class="project-card__title">
             <a href="<?= e($project['path']) ?>" class="project-card__link"><?= e($project['name']) ?></a>

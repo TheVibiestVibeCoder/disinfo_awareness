@@ -178,22 +178,6 @@
     color: var(--color-accent-text);
 }
 
-/* --- Photo credit: small caption on a photo -------------------------------- */
-.photo-credit {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    padding: 0.25rem 0.625rem;
-    border-radius: var(--radius-pill);
-    background: rgba(18, 18, 18, 0.55);
-    color: var(--white);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    line-height: 1.5;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-}
-
 /* --- Project card (home page) ------------------------------------------------
    White card, photo on top. The title link stretches over the whole card. */
 .project-card {

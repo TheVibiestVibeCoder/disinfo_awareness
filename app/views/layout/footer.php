@@ -45,5 +45,23 @@ $projects = data('projects');
         </div>
 
         <p class="site-footer__bottom">&copy; <?= date('Y') ?> <?= e(config('site.name')) ?>. Wien, Österreich.</p>
+
+        <?php
+        // Sources of the stock photos on this page, grouped: "Fotos: A, B (Unsplash)".
+        $photographers = [];
+        foreach (photo_credits() as [$photographer, $source]) {
+            $photographers[$source][$photographer] = $photographer;
+        }
+        ?>
+        <?php if ($photographers): ?>
+            <p class="site-footer__credits">
+                Fotos:
+                <?= e(implode('; ', array_map(
+                    static fn (string $source, array $names): string => implode(', ', $names) . " ({$source})",
+                    array_keys($photographers),
+                    $photographers,
+                ))) ?>
+            </p>
+        <?php endif; ?>
     </div>
 </footer>

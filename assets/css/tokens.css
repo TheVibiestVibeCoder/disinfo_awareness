@@ -54,8 +54,8 @@
     --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
     --font-body:    'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-    --text-display-xl: clamp(3.25rem, 1.9rem + 6.6vw, 8.5rem);    /* page titles */
-    --text-display-lg: clamp(2.5rem, 1.7rem + 4vw, 5.25rem);      /* section titles */
+    --text-display-xl: clamp(2.75rem, 1.7rem + 4.4vw, 6rem);      /* page titles */
+    --text-display-lg: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);      /* section titles */
     --text-display-md: clamp(2rem, 1.55rem + 2.2vw, 3.5rem);      /* slides, calls to action */
     --text-display-sm: clamp(1.625rem, 1.4rem + 0.9vw, 2.25rem);  /* card titles */
     --text-lead:       clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);

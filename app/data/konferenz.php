@@ -21,13 +21,18 @@ return [
         'description'  => 'Rückblick auf die Stakeholder-Konferenz zu Desinformation an der CEU in Wien am 27. November 2026: mehr als 80 Teilnehmende, sieben Key Takeaways und Fotos.',
         'og_image_alt' => 'Stakeholder-Konferenz zu Desinformation an der Central European University',
     ],
-    // Teaser on the home page, directly below the main project.
+    // Photo beside the page title.
+    'hero' => [
+        'image' => 'konferenz/panel-1',
+        'alt'   => 'Panel „Wenn Desinformation real wird“: drei Gäste und eine Moderatorin auf der Bühne',
+    ],
+    // Teaser on the home page, below the motto.
     'card' => [
         'image'  => 'konferenz/saal',
         'alt'    => 'Blick über das Publikum auf die Leinwand mit dem Titel der Stakeholder-Konferenz',
         'title'  => 'Das war unsere Stakeholder-Konferenz',
         'accent' => 'Konferenz',
-        'text'   => 'Am 27. November 2026 haben wir an der Central European University Zivilgesellschaft, Wissenschaft, Verwaltung und Medien an einen Tisch gebracht. Hier finden Sie Eindrücke vom Nachmittag.',
+        'text'   => 'Am 27. November 2026 haben wir an der Central European University Zivilgesellschaft, Wissenschaft, Verwaltung, Wirtschaft und Medien an einen Tisch gebracht. Hier finden Sie Eindrücke vom Nachmittag.',
         'button' => 'Zum Rückblick',
     ],
     // Key takeaways: a short statement in bold, then the explanation.

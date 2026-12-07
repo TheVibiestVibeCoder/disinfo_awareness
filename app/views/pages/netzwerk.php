@@ -28,9 +28,44 @@ foreach ($netzwerk['sectors'] as $i => $sector) {
 }
 $count = count($nodes);
 
+// Header graphic: an abstract web of points (x, y, radius in a 600 × 480
+// viewBox; true = orange, pulsing). Points closer than $reach are linked.
+$points = [
+    [70, 110, 5], [150, 50, 4], [215, 150, 7], [110, 235, 5], [45, 330, 4],
+    [175, 335, 6], [275, 255, 11, true], [305, 80, 5], [385, 165, 6], [345, 360, 5],
+    [245, 430, 4], [445, 290, 9, true], [470, 100, 5], [550, 195, 5], [530, 365, 6],
+    [430, 425, 4], [560, 55, 3], [95, 420, 3], [180, 235, 4, true], [400, 40, 3],
+];
+$reach = 150;
+$links = [];
+foreach ($points as $a => [$ax, $ay]) {
+    foreach (array_slice($points, $a + 1, null, true) as $b => [$bx, $by]) {
+        if (hypot($bx - $ax, $by - $ay) < $reach) {
+            $links[] = [$a, $b];
+        }
+    }
+}
+ob_start();
+?>
+<svg class="web" viewBox="0 0 600 480" aria-hidden="true" focusable="false">
+    <?php foreach ($links as [$a, $b]): ?>
+        <?php $hot = !empty($points[$a][3]) || !empty($points[$b][3]); ?>
+        <line class="<?= $hot ? 'web__link web__link--hot' : 'web__link' ?>" x1="<?= $points[$a][0] ?>" y1="<?= $points[$a][1] ?>" x2="<?= $points[$b][0] ?>" y2="<?= $points[$b][1] ?>" />
+    <?php endforeach; ?>
+    <?php foreach ($points as $i => $p): ?>
+        <?php if (!empty($p[3])): ?>
+            <circle class="web__pulse" cx="<?= $p[0] ?>" cy="<?= $p[1] ?>" r="<?= $p[2] ?>" style="animation-delay: <?= $i * 0.35 ?>s" />
+        <?php endif; ?>
+        <circle class="<?= !empty($p[3]) ? 'web__node web__node--hot' : 'web__node' ?>" cx="<?= $p[0] ?>" cy="<?= $p[1] ?>" r="<?= $p[2] ?>" />
+    <?php endforeach; ?>
+</svg>
+<?php
+$web = ob_get_clean();
+
 view('partials/hero', [
-    'title' => $netzwerk['title'],
-    'lead'  => $netzwerk['lead'],
+    'title'   => $netzwerk['title'],
+    'lead'    => $netzwerk['lead'],
+    'graphic' => $web,
 ]);
 ?>
 
@@ -117,6 +152,6 @@ view('partials/cta', $netzwerk['cta'] + ['href' => '/kontakt.php?betreff=netzwer
 view('partials/donate-band', [
     'title'  => 'Demokratie ist kein Selbstläufer.',
     'accent' => 'Selbstläufer',
-    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – unabhängig, unbestechlich, wirkungsorientiert.',
+    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – in Gemeinden, Schulen und Communities in ganz Österreich.',
     'button' => 'Jetzt spenden',
 ]);

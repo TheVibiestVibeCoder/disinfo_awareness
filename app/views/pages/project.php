@@ -31,10 +31,11 @@ view('partials/hero', [
                                 </div>
                             </div>
                             <figure class="slide__media">
-                                <?= image($slide['image'], $slide['alt'], '(min-width: 900px) 58vw, 100vw', $i === 0 ? ['loading' => 'eager', 'fetchpriority' => 'high'] : []) ?>
-                                <?php if ($slide['credit']): ?>
-                                    <figcaption class="photo-credit"><?= e($slide['credit']) ?></figcaption>
-                                <?php endif; ?>
+                                <?= image($slide['image'], $slide['alt'], '(min-width: 900px) 58vw, 100vw', array_filter([
+                                    'loading'       => $i === 0 ? 'eager' : null,
+                                    'fetchpriority' => $i === 0 ? 'high' : null,
+                                    'style'         => isset($slide['focus']) ? 'object-position: ' . $slide['focus'] : null,
+                                ])) ?>
                             </figure>
                         </article>
                     </li>
@@ -69,6 +70,6 @@ view('partials/cta', $project['cta'] + ['href' => '/kontakt.php?betreff=' . $pro
 view('partials/donate-band', [
     'title'  => 'Demokratie ist kein Selbstläufer.',
     'accent' => 'Selbstläufer',
-    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – unabhängig, unbestechlich, wirkungsorientiert.',
+    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – in Gemeinden, Schulen und Communities in ganz Österreich.',
     'button' => 'Jetzt spenden',
 ]);
