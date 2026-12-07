@@ -1,6 +1,6 @@
 # Design-Baseline disinfoawareness.eu
 
-**Stand:** 07.12.2026, Branch `UebungValentin` (mit dem Design-Update vom 21.10. zusammengeführt)
+**Stand:** 07.12.2026, Branch `MarkusUebung` (Überarbeitung von Schriftgrößen und Abständen für alle Bildschirmgrößen)
 **Grundlage:** [`design.md`](design.md) (Vorlage „Voices United“) und das Relaunch-Briefing (Gemeinde-Aufklärung als Hauptprojekt, CEU-Veranstaltung)
 
 Dieses Dokument hält fest, **wie** die Seite gestaltet ist und **warum**. Es ist die Referenz für alle künftigen Änderungen:
@@ -52,19 +52,19 @@ und orange **Text** auf Hellem nutzt den dunkleren Ton `--orange-text`.
 | Rolle | Schrift | Regeln |
 |---|---|---|
 | Überschriften | **Anton** (selbst gehostet) | Versalien, sehr groß, Zeilenabstand 1,12. Anton ist kräftiger als das bisherige Bebas Neue. Das braucht der Bild-im-Text-Titel, damit das Foto in den Buchstaben sichtbar wird. |
-| Fließtext | **Manrope** (selbst gehostet) | 17 px, Zeilenabstand 1,65 (Handy: 15 px, 1,6), Zeilenlänge max. ~62 Zeichen |
+| Fließtext | **Manrope** (selbst gehostet) | 16 px (große Bildschirme 17 px), nie kleiner. Zeilenabstand 1,65 (Handy 1,6), Zeilenlänge max. ~62 Zeichen |
 | Labels, Buttons, Navigation | Manrope fett | 13 px (Handy: 12 px), Versalien, Laufweite 0,09 em |
 | Konferenz-Titel auf der Startseite | **Bricolage Grotesque** fett (selbst gehostet, nur auf der Startseite geladen) | breit und rund als bewusster Kontrast zum schmalen Anton-Motto, normale Schreibung |
 
-Skala (stufenlos von 360 px Handy bis 1440 px Desktop): Seitentitel 40–96 px, Abschnittstitel 30–64 px, Slides/CTA 24–56 px, Kartentitel 20–35 px, Lead 15,5–21 px.
-Auf dem Handy ist alles deutlich kleiner als auf dem Desktop, weil man es aus der Nähe liest. Ein großer Titel wirkt dort schnell gedrängt. Am Desktop sind Seiten- und Abschnittstitel bewusst gedeckelt (96 und 64 px), damit das Motto auf der Startseite die größte Zeile bleibt.
-Dafür gibt es auf dem Handy mehr Luft: Seitenrand 22 px, Abschnittsabstand 64 px, und der Projekttitel in Fotos läuft nicht von Rand zu Rand.
+Skala (stufenlos, Handy 360 px → Laptop 1366 px → großer Desktop 1920 px): Seitentitel 38 → 65 → 80 px, Abschnittstitel 28 → 43 → 52 px, Slides/CTA 23 → 34 → 40 px, Kartentitel 20 → 25 → 28 px, Lead 17 → 19 → 20 px.
+Die Skala ist vom Handy aus gedacht und wächst langsam. Ein Laptop liegt in der Mitte der Skala, nicht an ihrem oberen Ende: Sein Bildschirm ist breit, aber niedrig, große Schrift füllt ihn sofort (vorher erreichten alle Größen schon bei 1440 px ihr Maximum, am Laptop wirkte alles zu groß und gedrängt). Große Titel richten sich zusätzlich nach der Höhe des Bildschirms.
+Luft: Der Seitenrand wächst mit dem Bildschirm (Handy 22 px, Tablet 39 px, Laptop 63 px), und der Projekttitel in Fotos läuft nicht von Rand zu Rand.
 
 **Umlaute:** In Anton sind Großbuchstaben 0,86 em hoch, Ä/Ö/Ü reichen aber bis 1,06 em über die Grundlinie. Bei einem Zeilenabstand unter 1,12 stoßen die Punkte an die Zeile darüber (vorher 1,04: die Punkte von AUFKLÄRUNG berührten das N von GEMEINDE).
 
 ## 5. Raster, Abstände, Formen
 
-- **Container:** max. 1320 px Inhalt, seitlicher Rand 22 px (Handy) bis 40 px (Desktop)
+- **Container:** max. 1320 px Inhalt, seitlicher Rand 22 px (Handy) bis 72 px (Desktop)
 - **Abschnittsabstand:** 64–134 px, stufenlos
 - **Breakpoints:** 600 px (Formularzeilen zweispaltig) · 900 px (Handy → Desktop-Layout, Navigation) · 1200 px (Kapitel-Leiste einzeilig, Team als Kapseln)
 - **Radien:** Karten 22–32 px · Felder 12 px · Buttons und Chips komplett rund (Pill)
@@ -102,7 +102,7 @@ Runde Icon-Buttons (↗) markieren klickbare Teaser. Kopieren-Buttons und Auswah
 Bleibt beim Scrollen sichtbar, sodass Spenden immer einen Klick entfernt ist. Mobil: Schriftzug, „Spenden“, runder Menü-Button. Das Menü ist ein Vollbild-Dialog mit allen Projekten und großem Spenden-Button.
 
 **Startseite (von oben nach unten):**
-1. **Motto:** „Desinformation erkennen. Demokratie stärken.“ groß in Anton direkt auf dem Hintergrund (mobil vier Zeilen, ab 700 px zwei), „erkennen“ und „stärken“ orange
+1. **Motto:** „Desinformation erkennen. Demokratie stärken.“ groß in Anton direkt auf dem Hintergrund, „erkennen“ und „stärken“ orange. Das Motto steht allein: Es füllt genau den ersten Bildschirm (unter dem Header), der nächste Abschnitt erscheint erst beim Scrollen. Auf Handys und Tablets im Hochformat vier Zeilen, ab 900 px zwei. Die Größe richtet sich nach Breite und Höhe des Bildschirms.
 2. **Konferenz-Rückblick:** Foto und Text nebeneinander, darüber das Label „Rückblick · Datum“. Der Titel steht bewusst in **Bricolage Grotesque** (fett, normale Schreibung, ohne Orange), damit das Motto die einzige große Anton-Zeile bleibt. [Zum Rückblick]
 3. **Hauptprojekt:** „Unser Hauptprojekt“, großer Titel GEMEINDE-AUFKLÄRUNG mit *einem* Foto *in* den Buchstaben: die ländliche Landschaft von Slide 1, oben Himmel, dazwischen der Horizont mit dem Hof, unten das Feld. Beim Scrollen sinkt die Landschaft langsamer, als die Buchstaben steigen (Parallaxe, sie beginnt, sobald der Titel ganz im Bild ist). Darunter Kurzbeschreibung, [Projekt anfragen] + [Projekt ansehen], auf dem Handy nebeneinander. Titel und Button führen zur Projektbeschreibung. Darunter die **Kapitel-Leiste:** die fünf Slides als Einstieg, jeder Punkt springt direkt zur passenden Slide
 4. **Weitere Projekte:** NGO-Business, Schulprojekte, Diaspora-Aufklärung als kleinere Karten
@@ -116,9 +116,9 @@ Das Team steht nicht mehr auf der Startseite, sondern auf einer eigenen Seite (`
 
 **NGO-Business, Schulprojekte, Diaspora-Aufklärung:** Seitentitel und Lead, zwei Abschnitte mit Text und Foto im Wechsel (die Bildtitel stehen auf dem Foto), Anfrage-Button, Spendenaufruf.
 
-**Konferenz-Rückblick:** Seitentitel und Lead links, daneben ein Foto vom Panel (der Seitenkopf nimmt optional ein Foto: `image` und `alt` in partials/hero.php). Darunter Key Takeaways und Fotogalerie.
+**Konferenz-Rückblick:** Seitentitel und Lead links, daneben ein Foto vom Panel (der Seitenkopf nimmt optional ein Foto: `image` und `alt` in partials/hero.php). Darunter Key Takeaways und Fotogalerie. Ab 900 px füllt dieser Seitenkopf den ersten Bildschirm (höchstens 832 px), der Inhalt beginnt darunter.
 
-**Netzwerk:** neben Seitentitel und Lead eine abstrakte Grafik aus Punkten und Linien (Inline-SVG in pages/netzwerk.php, `graphic` in partials/hero.php). Drei Knoten sind orange und senden in Abständen einen weichen Ring aus. Sie hat bewusst keine Beschriftung, damit sie sich von der Drehscheiben-Grafik weiter unten unterscheidet.
+**Netzwerk:** neben Seitentitel und Lead eine abstrakte Grafik aus Punkten und Linien (Inline-SVG in pages/netzwerk.php, `graphic` in partials/hero.php). Drei Knoten sind orange und senden in Abständen einen weichen Ring aus. Sie hat bewusst keine Beschriftung, damit sie sich von der Drehscheiben-Grafik weiter unten unterscheidet. Auch dieser Seitenkopf füllt ab 900 px den ersten Bildschirm.
 
 **Spenden:** weichgezeichnete Bühne, „Jetzt Spenden“, Spendenkarte. Auf dem Desktop stehen Bankdaten und QR-Code nebeneinander, mobil zuerst die Bankdaten. Darunter „Warum Ihre Spende zählt“.
 
@@ -152,6 +152,9 @@ Wo die Umsetzung von Vorlage oder Briefing abweicht, steht hier der Grund.
 | **Handy-Typografie deutlich kleiner** (21.10.) | Rückmeldung nach dem Test am Handy: Titel und Text waren zu groß, Abstände zu weit, alles wirkte gedrängt. Der Desktop (1440 px) bleibt unverändert. |
 | **Punkte unter Wisch-Reihen** (21.10.) | Man hat nicht erkannt, dass man die Projekte wischen kann. Der Kartenrand allein war zu schmal. |
 | **Slides auf dem Handy ohne Stapel** (21.10.) | Eine Karte füllt dort fast den Bildschirm, der Stapel hat die nächste Karte großteils verdeckt |
+| **Motto als eigenständiger Aufmacher** (07.12.) | Am Laptop teilte sich das Motto den ersten Bildschirm mit dem angeschnittenen Konferenz-Foto: große Zeile, aber kein klarer Aufmacher. Jetzt steht es allein. |
+| **Schriftskala bis 1920 px statt 1440 px** (07.12.) | Rückmeldung: Am Laptop war alles zu groß und zu eng. Die Größen am Handy bleiben fast gleich, am Laptop sind Überschriften rund 30 % kleiner. Fließtext ist überall mindestens 16 px, damit er gut lesbar bleibt. |
+| **Slide-Karten niedriger, Text mittig** (07.12.) | Mit der kleineren Schrift wirkten die bildschirmhohen Karten leer, der Text klebte am unteren Rand |
 
 ## 9. Barrierefreiheit
 

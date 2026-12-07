@@ -87,7 +87,7 @@
     .slide__card {
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        height: clamp(28rem, calc(100svh - var(--stack-top) - 2.5rem), 44rem);
+        height: clamp(24rem, calc(100svh - var(--stack-top) - 4rem), 34rem);
     }
 
     .slide__media {
@@ -101,7 +101,7 @@
     }
 
     .slide__body {
-        justify-content: flex-end;
+        justify-content: center;
     }
 
     .slide__text {

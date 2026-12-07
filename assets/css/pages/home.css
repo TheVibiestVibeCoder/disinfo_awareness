@@ -3,9 +3,18 @@
    ========================================================================== */
 
 /* --- Motto: opens the page ---------------------------------------------------
-   Four lines on phones, two from 700px; the verbs in orange. */
+   The opener stands alone: it fills the first screen exactly (below the
+   header), centred, and the next section only appears on scrolling.
+   Four lines on phones and upright tablets, two from 900px; the verbs in
+   orange. The size follows the width and the height of the screen, so the
+   motto never crowds a low laptop screen or a phone held sideways, and
+   still carries a large desktop. */
 .motto {
-    padding-block: clamp(2.5rem, 1rem + 8svh, 7rem) clamp(3rem, 1.5rem + 8svh, 7.5rem);
+    display: grid;
+    align-items: center;
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100svh - var(--header-height));
+    padding-block: 2rem clamp(2.5rem, 7svh, 5rem);  /* sits a little above the middle */
 }
 
 .motto .container {
@@ -13,8 +22,8 @@
 }
 
 .motto__title {
-    font-size: 13.5vw;                         /* fallback for browsers without cqi */
-    font-size: 14.6cqi;                        /* DESINFORMATION nearly fills the width */
+    font-size: min(13.5vw, 11vh);              /* fallback for browsers without cqi/svh */
+    font-size: min(14.6cqi, 11svh);            /* DESINFORMATION nearly fills the width */
     line-height: 1.1;                          /* room for the dots of Ä below the line above */
     letter-spacing: 0;
     text-align: center;
@@ -25,9 +34,10 @@
     display: block;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 900px) {
     .motto__title {
-        font-size: min(6cqi, 5.75rem);
+        font-size: min(6.5vw, 14vh, 9rem);
+        font-size: min(6.5vw, 9.4cqi, 14svh, 9rem);  /* 89px on a laptop, 124px on a large desktop; never wider than the container */
     }
 
     .motto__word {
@@ -46,15 +56,20 @@
     src: url('../../fonts/bricolage-grotesque-latin.woff2') format('woff2');
 }
 
+/* Right after the full-screen motto: a little air below the sticky header. */
+.motto + .recap {
+    padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
 .recap--quiet .recap__body {
     gap: 1rem;
 }
 
 .recap--quiet .recap__title {
     font-family: 'Bricolage Grotesque', var(--font-body);
-    font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+    font-size: clamp(1.875rem, 1.57rem + 1.35vw, 2.875rem);  /* 30 → 44 → 46px */
     font-weight: 700;
-    line-height: 1.04;
+    line-height: 1.08;
     letter-spacing: -0.03em;
     text-transform: none;
 }
@@ -77,8 +92,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(0.875rem, 0.5rem + 1.2vw, 1.5rem);
-    padding-bottom: clamp(1.75rem, 1rem + 2vw, 3rem);
+    gap: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
     text-align: center;
 }
 
@@ -87,12 +102,14 @@
     container-type: inline-size;
 }
 
-/* The longest line, AUFKLÄRUNG, is 4.65em wide in Anton: at 20.8cqi it fills
-   the width on phones; on wide screens it is capped. The line height comes
-   from --leading-display (1.12), so the dots of Ä don't touch the line above. */
+/* The longest line, AUFKLÄRUNG, is 4.65em wide in Anton: at 20.8cqi it would
+   fill the width. It is capped by the height of the screen and by a fixed
+   size, so the title, the text, the buttons and the chapter strip fit on one
+   laptop screen together. The line height comes from --leading-display
+   (1.12), so the dots of Ä don't touch the line above. */
 .feature__title {
-    font-size: min(19vw, 8rem);                /* fallback for browsers without cqi */
-    font-size: min(20.8cqi, 8rem);
+    font-size: min(19vw, 14vh, 6.5rem);        /* fallback for browsers without cqi/svh */
+    font-size: min(20.8cqi, 14svh, 6.5rem);
     letter-spacing: 0;
 }
 
@@ -104,7 +121,7 @@
     }
 
     .feature__title {
-        font-size: 16.5cqi;
+        font-size: min(16.5cqi, 14svh);
     }
 }
 
@@ -370,7 +387,7 @@
 .event {
     display: grid;
     gap: clamp(1.25rem, 0.6rem + 2.9vw, 3rem);
-    padding: clamp(1.375rem, 0.23rem + 5.07vw, 5rem);
+    padding: clamp(1.5rem, 0.6rem + 4vw, 4.5rem);
     border-radius: var(--radius-lg);
     background: var(--color-inverse);
     color: var(--color-on-inverse);
@@ -400,7 +417,7 @@
 
 .event__day {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 1.17rem + 10.37vw, 11rem);  /* 56 → 168px */
+    font-size: clamp(3.5rem, 2.4rem + 5vw, 8rem);  /* 56 → 107 → 128px */
     line-height: 0.9;
 }
 

@@ -278,7 +278,7 @@
     flex: 1;
     flex-direction: column;
     gap: 0.75rem;
-    padding: 1.25rem 1rem 1rem;
+    padding: 1.25rem 1.125rem 1.125rem;
 }
 
 .project-card__title {
@@ -359,7 +359,7 @@
     justify-items: center;
     gap: 1.25rem;
     overflow: hidden;
-    padding: clamp(2.75rem, 1.2rem + 6.9vw, 7.5rem) clamp(1.25rem, 0.5rem + 4vw, 5rem);
+    padding: clamp(3rem, 1.9rem + 4.6vw, 6.5rem) clamp(1.5rem, 0.5rem + 4vw, 5rem);  /* 47 → 93 → 104px top and bottom */
     border-radius: var(--radius-lg);
     background: var(--ink) var(--photo) center / cover no-repeat;
     color: var(--color-on-inverse);
