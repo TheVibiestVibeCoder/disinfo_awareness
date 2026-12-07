@@ -10,6 +10,5 @@ render_page('home', [
     'schema'      => schema_organization(),
 ], [
     'projects' => data('projects'),
-    'team'     => data('team'),
     'event'    => upcoming_event(),
 ]);

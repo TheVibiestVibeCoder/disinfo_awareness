@@ -12,7 +12,6 @@
 $isFeatured = !empty($project['featured']);
 
 view('partials/hero', [
-    'eyebrow' => $isFeatured ? 'Unser Hauptprojekt' : 'Unsere Arbeit',
     'title'   => $project['title'],
     'lead'    => $project['lead'],
 ]);
@@ -26,17 +25,17 @@ view('partials/hero', [
                     <li class="slide" id="kapitel-<?= $i + 1 ?>" style="--i: <?= $i ?>">
                         <article class="slide__card">
                             <div class="slide__body">
-                                <p class="slide__label"><?= e($slide['label']) ?></p>
                                 <div class="slide__content">
                                     <h2 class="slide__title"><?= e($slide['title']) ?></h2>
                                     <p class="slide__text"><?= e($slide['text']) ?></p>
                                 </div>
                             </div>
                             <figure class="slide__media">
-                                <?= image($slide['image'], $slide['alt'], '(min-width: 900px) 58vw, 100vw', $i === 0 ? ['loading' => 'eager', 'fetchpriority' => 'high'] : []) ?>
-                                <?php if ($slide['credit']): ?>
-                                    <figcaption class="photo-credit"><?= e($slide['credit']) ?></figcaption>
-                                <?php endif; ?>
+                                <?= image($slide['image'], $slide['alt'], '(min-width: 900px) 58vw, 100vw', array_filter([
+                                    'loading'       => $i === 0 ? 'eager' : null,
+                                    'fetchpriority' => $i === 0 ? 'high' : null,
+                                    'style'         => isset($slide['focus']) ? 'object-position: ' . $slide['focus'] : null,
+                                ])) ?>
                             </figure>
                         </article>
                     </li>
@@ -69,9 +68,8 @@ view('partials/hero', [
 view('partials/cta', $project['cta'] + ['href' => '/kontakt.php?betreff=' . $project['subject']]);
 
 view('partials/donate-band', [
-    'label'  => 'Spenden',
     'title'  => 'Demokratie ist kein Selbstläufer.',
     'accent' => 'Selbstläufer',
-    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – unabhängig, unbestechlich, wirkungsorientiert.',
+    'text'   => 'Jede Spende hält unsere Aufklärungsarbeit am Laufen – in Gemeinden, Schulen und Communities in ganz Österreich.',
     'button' => 'Jetzt spenden',
 ]);

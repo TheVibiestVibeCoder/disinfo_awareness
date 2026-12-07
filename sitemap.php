@@ -10,6 +10,10 @@ foreach (data('projects') as $project) {
     $pages[] = ['path' => $project['path'], 'priority' => '0.9', 'changefreq' => 'monthly'];
 }
 
+$pages[] = ['path' => data('netzwerk')['path'], 'priority' => '0.8', 'changefreq' => 'monthly'];
+$pages[] = ['path' => '/team.php', 'priority' => '0.7', 'changefreq' => 'monthly'];
+$pages[] = ['path' => data('konferenz')['path'], 'priority' => '0.6', 'changefreq' => 'yearly'];
+
 array_push(
     $pages,
     ['path' => '/kontakt.php',     'priority' => '0.8', 'changefreq' => 'monthly'],

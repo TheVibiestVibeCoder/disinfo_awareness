@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Konferenz page: photo gallery.
+   ========================================================================== */
+
+/* The title is long, so it is set smaller than on other subpages. */
+.page-hero__title {
+    font-size: var(--text-display-lg);
+}
+
+.gallery-section {
+    padding-bottom: var(--space-section);
+}
+
+.gallery {
+    display: grid;
+    gap: clamp(0.75rem, 0.4rem + 1.5vw, 1.5rem);
+}
+
+.gallery__item {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+}
+
+.gallery__item img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: var(--focus, 50% 50%);
+}
+
+@media (min-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery__item {
+        aspect-ratio: 3 / 2;
+    }
+
+    .gallery__item img {
+        height: 100%;
+    }
+
+    .gallery__item--wide {
+        grid-column: 1 / -1;
+        aspect-ratio: 16 / 9;
+    }
+
+    /* Portrait photo next to two stacked landscape ones. */
+    .gallery__item--tall {
+        grid-row: span 2;
+        aspect-ratio: auto;
+    }
+}
+
+/* --- Key takeaways: statement in bold, explanation below ------------------- */
+.takeaways {
+    padding-top: 0;
+}
+
+.takeaways__title {
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+}
+
+.takeaways__list {
+    display: grid;
+    gap: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem) clamp(2.5rem, 5vw, 5.5rem);
+}
+
+.takeaway {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+}
+
+.takeaway__title {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-size: var(--text-lead);
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: none;
+}
+
+.takeaway__text {
+    max-width: 52ch;
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+    .takeaways__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.gallery__credit {
+    margin-top: 1rem;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}

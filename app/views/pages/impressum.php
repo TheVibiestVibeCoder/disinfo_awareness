@@ -5,7 +5,6 @@
 
 view('partials/hero', [
     'variant' => 'compact',
-    'eyebrow' => 'Offenlegung',
     'title'   => 'Impressum',
     'lead'    => 'Informationen gemäß §5 (1) ECG, § 25 MedienG, § 63 GewO und § 14 UGB.',
 ]);
@@ -79,6 +78,10 @@ view('partials/hero', [
         <div class="legal-section__body prose">
             <h3 class="legal-heading">Fotografie</h3>
             <p>Einige auf dieser Website verwendete Fotografien wurden über <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> bezogen und werden gemäß der <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash-Lizenz</a> verwendet. Die Unsplash-Lizenz erlaubt die kostenlose Nutzung der Bilder für kommerzielle und nicht-kommerzielle Zwecke ohne Namensnennung. Wir bedanken uns bei der Unsplash-Community und den jeweiligen Fotograf:innen für die Bereitstellung ihres Bildmaterials.</p>
-        </div>
+            <ul>
+                <?php foreach (array_unique(data('bildnachweise'), SORT_REGULAR) as [$photographer, $source, $link]): ?>
+                    <li><a href="<?= e($link) ?>" target="_blank" rel="noopener"><?= e($photographer) ?></a> (<?= e($source) ?>)</li>
+                <?php endforeach; ?>
+            </ul>        </div>
     </section>
 </div>

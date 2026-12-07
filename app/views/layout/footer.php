@@ -27,6 +27,8 @@ $projects = data('projects');
                 <div class="site-footer__col">
                     <h2 class="site-footer__title">Kontakt</h2>
                     <ul role="list">
+                        <li><a href="<?= e(data('netzwerk')['path']) ?>" class="site-footer__link">Netzwerk</a></li>
+                        <li><a href="<?= e(data('konferenz')['path']) ?>" class="site-footer__link">Konferenz</a></li>
                         <li><a href="/kontakt.php" class="site-footer__link">Kontakt</a></li>
                         <li><a href="<?= e(config('social.linkedin')) ?>" class="site-footer__link" rel="noopener">LinkedIn</a></li>
                         <li><a href="/spenden.php" class="site-footer__link">Spenden</a></li>
@@ -43,5 +45,23 @@ $projects = data('projects');
         </div>
 
         <p class="site-footer__bottom">&copy; <?= date('Y') ?> <?= e(config('site.name')) ?>. Wien, Österreich.</p>
+
+        <?php
+        // Sources of the stock photos on this page, grouped: "Fotos: A, B (Unsplash)".
+        $photographers = [];
+        foreach (photo_credits() as [$photographer, $source]) {
+            $photographers[$source][$photographer] = $photographer;
+        }
+        ?>
+        <?php if ($photographers): ?>
+            <p class="site-footer__credits">
+                Fotos:
+                <?= e(implode('; ', array_map(
+                    static fn (string $source, array $names): string => implode(', ', $names) . " ({$source})",
+                    array_keys($photographers),
+                    $photographers,
+                ))) ?>
+            </p>
+        <?php endif; ?>
     </div>
 </footer>

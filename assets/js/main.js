@@ -11,6 +11,7 @@
  *   [data-carousel]      swipeable row                   → adds a .pager of dots after it
  *   [data-parallax]      drifts while scrolling          → sets --parallax (0 … 1)
  *   [data-copy="id"]     copies the text of #id          → adds .is-copied briefly
+ *   [data-network]       network graphic                 → sets --near on its [data-near] elements
  */
 
 const DESKTOP_QUERY = window.matchMedia('(min-width: 900px)');
@@ -164,37 +165,47 @@ function initCarousels() {
 }
 
 /**
- * Parallax for elements at the top of the page: --parallax runs from 0 (page
- * not scrolled) to 1 (element scrolled out of view); the stylesheet decides
- * what moves with it. Nothing moves with reduced motion.
+ * Parallax: --parallax runs from 0 (element fully in view, scrolled up from
+ * below) to 1 (element scrolled out of view at the top); the stylesheet
+ * decides what moves with it. An element on the first screen starts at 0 with
+ * the page unscrolled. Nothing moves with reduced motion.
  */
 function initParallax() {
     const elements = [...document.querySelectorAll('[data-parallax]')];
     if (!elements.length || REDUCED_MOTION.matches) return;
 
-    // Where each element ends on the page, measured once per layout change.
-    let ends = [];
+    // The scroll range of each element, measured once per layout change:
+    // from its bottom edge reaching the bottom of the window to its bottom
+    // edge leaving at the top.
+    let ranges = [];
     const measure = () => {
-        ends = elements.map((el) => el.getBoundingClientRect().bottom + window.scrollY);
+        ranges = elements.map((el) => {
+            const end = el.getBoundingClientRect().bottom + window.scrollY;
+            const start = Math.max(end - window.innerHeight, 0);
+            return [start, Math.max(end - start, 1)];
+        });
     };
 
     let frame = 0;
     const update = () => {
         frame = 0;
         elements.forEach((el, i) => {
-            const progress = Math.min(Math.max(window.scrollY / ends[i], 0), 1);
+            const [start, length] = ranges[i];
+            const progress = Math.min(Math.max((window.scrollY - start) / length, 0), 1);
             el.style.setProperty('--parallax', progress.toFixed(4));
         });
     };
     const request = () => {
         if (!frame) frame = requestAnimationFrame(update);
     };
-
-    window.addEventListener('scroll', request, { passive: true });
-    new ResizeObserver(() => {
+    const remeasure = () => {
         measure();
         request();
-    }).observe(document.body);
+    };
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', remeasure, { passive: true });
+    new ResizeObserver(remeasure).observe(document.body);
 }
 
 function initCopyButtons() {
@@ -224,6 +235,47 @@ function initCopyButtons() {
     });
 }
 
+/**
+ * Network graphic (Netzwerk page): the closer the pointer, the more a sector,
+ * its spoke and our hub light up. Sets --near (0 far … 1 on it) on every
+ * [data-near] element, whose position comes from data-x / data-y in SVG units.
+ */
+function initNetworkGraphic() {
+    const REACH = 170; // SVG units (of 600) at which an element starts to react
+
+    document.querySelectorAll('[data-network]').forEach((figure) => {
+        const svg = figure.querySelector('svg');
+        if (!svg) return;
+
+        const items = [...svg.querySelectorAll('[data-near]')].map((el) => ({
+            el,
+            x: Number(el.dataset.x),
+            y: Number(el.dataset.y),
+        }));
+        let frame = 0;
+
+        const setNear = (point) => {
+            items.forEach(({ el, x, y }) => {
+                const near = point ? Math.max(0, 1 - Math.hypot(point.x - x, point.y - y) / REACH) : 0;
+                el.style.setProperty('--near', near.toFixed(3));
+            });
+        };
+
+        figure.addEventListener('pointermove', (event) => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(() => {
+                const matrix = svg.getScreenCTM();
+                if (matrix) setNear(new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()));
+            });
+        });
+
+        figure.addEventListener('pointerleave', () => {
+            cancelAnimationFrame(frame);
+            setNear(null);
+        });
+    });
+}
+
 initReveal();
 initHeader();
 initNavMenu();
@@ -232,3 +284,4 @@ initTeamGallery();
 initCarousels();
 initParallax();
 initCopyButtons();
+initNetworkGraphic();
